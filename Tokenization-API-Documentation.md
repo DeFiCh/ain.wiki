@@ -2,22 +2,14 @@
 
 ## createtoken 
 
-`( [{"txid":"hex","vout":n},...] {"symbol":"str", "name":"str", "isDAT":bool, "decimal":n, "limit":n, "mintable":bool, "tradeable":bool, "collateralAddress":"str"} )`
+`{"symbol":"str", "name":"str", "isDAT":bool, "decimal":n, "limit":n, "mintable":bool, "tradeable":bool, "collateralAddress":"str"} ( [{"txid":"hex","vout":n},...] )`
 
 Creates (and submits to local node and network) a token creation transaction with given metadata.
 The first optional argument (may be empty array) is an array of specific UTXOs to spend.
 
 ```
 Arguments:
-1. inputs                             (json array, optional) A json array of json objects
-     [
-       {                              (json object)
-         "txid": "hex",               (string, required) The transaction id
-         "vout": n,                   (numeric, required) The output number
-       },
-       ...
-     ]
-2. metadata                           (json object)
+1. metadata                           (json object)
      {
        "symbol": "str",               (string, required) Token's symbol (unique), no longer than 8
        "name": "str",                 (string) Token's name (optional), no longer than 128
@@ -28,25 +20,34 @@ Arguments:
        "tradeable": bool,             (boolean) Token's 'Tradeable' property (bool, optional), fixed to 'True' for now
        "collateralAddress": "str",    (string, required) Any valid destination for keeping collateral amount - used as token's owner auth
      }
+2. inputs                             (json array, optional) A json array of json objects
+     [
+       {                              (json object)
+         "txid": "hex",               (string, required) The transaction id
+         "vout": n,                   (numeric, required) The output number
+       },
+       ...
+     ]
 
 Result:
 "hash"                  (string) The hex-encoded hash of broadcasted transaction
 ```
 
 Examples:  
-`> defi-cli createtoken "[{\"txid\":\"id\",\"vout\":0}]" "{\"symbol\":\"MyToken\",\"collateralAddress\":\"address\"}"`  
-`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createtoken", "params": ["[{\"txid\":\"id\",\"vout\":0}]" "{\"symbol\":\"MyToken\",\"collateralAddress\":\"address\"}"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
+`> defi-cli createtoken "{\"symbol\":\"MyToken\",\"collateralAddress\":\"address\"}"`  
+`> defi-cli createtoken "{\"symbol\":\"MyToken\",\"collateralAddress\":\"address\"}" "[{\"txid\":\"id\",\"vout\":0}]"`  
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createtoken", "params": ["{\"symbol\":\"MyToken\",\"collateralAddress\":\"address\"}" "[{\"txid\":\"id\",\"vout\":0}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
 
 ## destroytoken 
-`( [{"txid":"hex","vout":n},...] )
-"token") `
+`"token" ( [{"txid":"hex","vout":n},...] ) `
 
 Creates (and submits to local node and network) a transaction destroying your token. Collateral will be unlocked.
 The first optional argument (may be empty array) is an array of specific UTXOs to spend. One of UTXO's must belong to the token's owner (collateral) address
 
 ```
 Arguments:
-1. inputs                  (json array, optional) A json array of json objects. Provide it if you want to spent specific UTXOs
+1. token                   (string, required) The tokens's symbol, id or creation tx
+2. inputs                  (json array, optional) A json array of json objects. Provide it if you want to spent specific UTXOs
      [
        {                   (json object)
          "txid": "hex",    (string, required) The transaction id
@@ -54,26 +55,31 @@ Arguments:
        },
        ...
      ]
-2. token                   (string, required) The tokens's symbol, id or creation tx
 
 Result:
 "hash"                  (string) The hex-encoded hash of broadcasted transaction
 ```
 
 Examples:  
-`> defi-cli destroytoken "[{\"txid\":\"id\",\"vout\":0}]" "symbol"`  
-`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "destroytoken", "params": ["[{\"txid\":\"id\",\"vout\":0}]" "symbol"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
+`> defi-cli destroytoken "symbol"`
+`> defi-cli destroytoken "symbol" "[{\"txid\":\"id\",\"vout\":0}]"`  
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "destroytoken", "params": ["symbol" "[{\"txid\":\"id\",\"vout\":0}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
 
 ## updatetoken 
 
-`( [{"txid":"hex","vout":n},...] {"token":"str","isDAT":bool} )`
+`{"token":"str","isDAT":bool} ( [{"txid":"hex","vout":n},...] )`
 
 Creates (and submits to local node and network) a transaction of token promotion to isDAT or demotion from isDAT. Collateral will be unlocked.
 The first optional argument (may be empty array) is an array of specific UTXOs to spend. One of UTXO's must belong to the token's owner (collateral) address
 
 ```
 Arguments:
-1. inputs                  (json array, optional) A json array of json objects. Provide it if you want to spent specific UTXOs
+1. metadata                (json object)
+     {
+       "token": "str",     (string, required) The tokens's symbol, id or creation tx
+       "isDAT": bool,      (boolean, required) Token's 'isDAT' new property (bool)
+     }
+2. inputs                  (json array, optional) A json array of json objects. Provide it if you want to spent specific UTXOs
      [
        {                   (json object)
          "txid": "hex",    (string, required) The transaction id
@@ -81,19 +87,14 @@ Arguments:
        },
        ...
      ]
-2. metadata                (json object)
-     {
-       "token": "str",     (string, required) The tokens's symbol, id or creation tx
-       "isDAT": bool,      (boolean, required) Token's 'isDAT' new property (bool)
-     }
 
 Result:
 "hash"                  (string) The hex-encoded hash of broadcasted transaction
 ```
 
 Examples:  
-`> defi-cli updatetoken "[{\"txid\":\"id\",\"vout\":0}]" '{"token":"DFI","isDAT":true}`  
-`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "updatetoken", "params": ["[{\"txid\":\"id\",\"vout\":0}]" '{"token":"DFI","isDAT":true,}'] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
+`> defi-cli updatetoken "{\"token\":\"DFI\", \"isDAT\":true}" "[{\"txid\":\"id\",\"vout\":0}]"`  
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "updatetoken", "params": ["{\"token\":\"DFI\", \"isDAT\":true}" "[{\"txid\":\"id\",\"vout\":0}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
 
 ## listtokens 
 
@@ -137,13 +138,14 @@ Examples:
 
 ## minttokens 
 
-`( [{"txid":"hex","vout":n},...] ) "amounts"`
+`"amounts" ( [{"txid":"hex","vout":n},...] )`
 
 Creates (and submits to local node and network) a transaction minting your token (for accounts and/or UTXOs). 
 The first optional argument (may be empty array) is an array of specific UTXOs to spend. One of UTXO's must belong to the token's owner (collateral) address
 
 ```
-1. inputs                  (json array, optional) A json array of json objects. Provide it if you want to spent specific UTXOs
+1. amounts                 (string, required) Amount in amount@token format. If multiple tokens are to be minted, specify an array ["amount1@t1", "amount2@t2"]
+2. inputs                  (json array, optional) A json array of json objects. Provide it if you want to spent specific UTXOs
      [
        {                   (json object)
          "txid": "hex",    (string, required) The transaction id
@@ -151,15 +153,15 @@ The first optional argument (may be empty array) is an array of specific UTXOs t
        },
        ...
      ]
-2. amounts                 (string, required) Amount in amount@token format. If multiple tokens are to be minted, specify an array ["amount1@t1", "amount2@t2"]
 
 Result:
 "hash"                  (string) The hex-encoded hash of broadcasted transaction
 ```
 
 Examples:  
-`> defi-cli minttokens "[{\"txid\":\"id\",\"vout\":0}]" "symbol"`  
-`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "minttokens", "params": ["[{\"txid\":\"id\",\"vout\":0}]" "symbol"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
+`> defi-cli minttokens "10@symbol"`
+`> defi-cli minttokens "symbol" "[{\"txid\":\"id\",\"vout\":0}]"`  
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "minttokens", "params": ["10@symbol" "[{\"txid\":\"id\",\"vout\":0}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
 
 ## listaccounts 
 
@@ -211,13 +213,17 @@ Examples:
 
 ## utxostoaccount 
 
-`( [{"txid":"hex","vout":n},...] ) {"address":"str"}`
+`{"address":"str"} ( [{"txid":"hex","vout":n},...] )`
 
 Creates (and submits to local node and network) a transfer transaction from the wallet UTXOs to specified account.
 The first optional argument (may be empty array) is an array of specific UTXOs to spend.
 
 ```
-1. inputs                   (json array, optional) A json array of json objects
+1. amounts                  (json object, required)
+     {
+       "address": "str",    (string, required) The defi address is the key, the value is amount in amount@token format. If multiple tokens are to be transferred, specify an array ["amount1@t1", "amount2@t2"]
+     }
+2. inputs                   (json array, optional) A json array of json objects
      [
        {                    (json object)
          "txid": "hex",     (string, required) The transaction id
@@ -225,27 +231,28 @@ The first optional argument (may be empty array) is an array of specific UTXOs t
        },
        ...
      ]
-2. amounts                  (json object, required)
-     {
-       "address": "str",    (string, required) The defi address is the key, the value is amount in amount@token format. If multiple tokens are to be transferred, specify an array ["amount1@t1", "amount2@t2"]
-     }
 
 Result:
 "hash"                  (string) The hex-encoded hash of broadcasted transaction
 ```
 
 Examples:  
-`> defi-cli utxostoaccount [] '{"address1":"1.0@DFI","address2":["2.0@BTC", "3.0@ETH"]}'`  
+`> defi-cli utxostoaccount "{\"address1\":\"1.0@DFI\",\"address2\":[\"2.0@BTC\", \"3.0@ETH\"]}"`  
 
 ## accounttoaccount 
 
-`( [{"txid":"hex","vout":n},...] ) "from" {"address":"str"}`
+`"from" {"address":"str"} ( [{"txid":"hex","vout":n},...] ) `
 
 Creates (and submits to local node and network) a transfer transaction from the specified account to the specfied accounts.
 The first optional argument (may be empty array) is an array of specific UTXOs to spend.
 
 ```
-1. inputs                   (json array, optional) A json array of json objects
+1. from                     (string, required) The defi address of sender
+2. to                       (json object, required)
+     {
+       "address": "str",    (string, required) The defi address is the key, the value is amount in amount@token format. If multiple tokens are to be transferred, specify an array ["amount1@t1", "amount2@t2"]
+     }
+3. inputs                   (json array, optional) A json array of json objects
      [
        {                    (json object)
          "txid": "hex",     (string, required) The transaction id
@@ -253,28 +260,29 @@ The first optional argument (may be empty array) is an array of specific UTXOs t
        },
        ...
      ]
-2. from                     (string, required) The defi address of sender
-3. to                       (json object, required)
-     {
-       "address": "str",    (string, required) The defi address is the key, the value is amount in amount@token format. If multiple tokens are to be transferred, specify an array ["amount1@t1", "amount2@t2"]
-     }
+
 
 Result:
 "hash"                  (string) The hex-encoded hash of broadcasted transaction
 ```
 
 Examples:  
-`> defi-cli accounttoaccount [] sender_address '{"address1":"1.0@DFI","address2":["2.0@BTC", "3.0@ETH"]}'`  
+`> defi-cli accounttoaccount sender_address "{\"address1\":\"1.0@DFI\",\"address2\":[\"2.0@BTC\", \"3.0@ETH\"]}"`  
 
 ## accounttoutxos 
 
-`( [{"txid":"hex","vout":n},...] ) "from" {"address":"str"}`
+`"from" {"address":"str"} ( [{"txid":"hex","vout":n},...] )`
 
 Creates (and submits to local node and network) a transfer transaction from the specified account to UTXOs.
 The first optional argument (may be empty array) is an array of specific UTXOs to spend.
 
 ```
-1. inputs                   (json array, optional) A json array of json objects
+1. from                     (string, required) The defi address of sender
+2. to                       (json object, required)
+     {
+       "address": "str",    (string, required) The defi address is the key, the value is amount in amount@token format. If multiple tokens are to be transferred, specify an array ["amount1@t1", "amount2@t2"]
+     }
+3. inputs                   (json array, optional) A json array of json objects
      [
        {                    (json object)
          "txid": "hex",     (string, required) The transaction id
@@ -282,16 +290,11 @@ The first optional argument (may be empty array) is an array of specific UTXOs t
        },
        ...
      ]
-2. from                     (string, required) The defi address of sender
-3. to                       (json object, required)
-     {
-       "address": "str",    (string, required) The defi address is the key, the value is amount in amount@token format. If multiple tokens are to be transferred, specify an array ["amount1@t1", "amount2@t2"]
-     }
 
 Result:
 "hash"                  (string) The hex-encoded hash of broadcasted transaction
 ```
 
 Examples:  
-`> defi-cli accounttoutxos [] sender_address '{"address1":"100@DFI"}'`  
-`> defi-cli accounttoutxos [] sender_address '{"address1":"1.0@DFI","address2":["2.0@BTC", "3.0@ETH"]}'`  
+`> defi-cli accounttoutxos sender_address \"{\"address1\":\"100@DFI"}\"`  
+`> defi-cli accounttoutxos sender_address "{\"address1\":\"1.0@DFI\",\"address2\":[\"2.0@BTC\", \"3.0@ETH\"]}"`  

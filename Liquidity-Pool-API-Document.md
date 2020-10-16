@@ -150,7 +150,7 @@ The last optional argument (may be empty array) is an array of specific UTXOs to
 ```
 Arguments:
 1. from                    (string, required) The defi address which has tokens
-2. amount                  (string, required) Token amount
+2. amount                  (string, required) Liquidity amount@Liquidity pool symbol
 3. inputs                  (json array, optional) A json array of json objects
      [
        {                   (json object)

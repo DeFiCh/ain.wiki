@@ -203,6 +203,32 @@ Examples:
 `> defi-cli poolswap "{\"from\":\"MyAddress\",\"tokenFrom\":\"MyToken1\",\"amountFrom\":\"0.001\",\"to\":\"Address\",\"tokenTo\":\"Token2\",\"maxPrice\":\"0.01\"}" "[{\"txid\":\"id\",\"vout\":0}]"`  
 `> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "poolswap", "params": ["{\"from\":\"MyAddress\",\"tokenFrom\":\"MyToken1\",\"amountFrom\":\"0.001\",\"to\":\"Address\",\"tokenTo\":\"Token2\",\"maxPrice\":\"0.01\"}" "[{\"txid\":\"id\",\"vout\":0}]" ] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
 
+## testpoolswap 
+
+`( {"from":"str","tokenFrom":"str","amountFrom":n,"to":"str","tokenTo":"str","maxPrice":n} [{"txid":"hex","vout":n},...] )`
+
+Tests a poolswap transaction with given metadata and returns poolswap result.
+
+```
+Arguments:
+1. metadata                   (json object)
+     {
+       "from": "str",         (string, required) Address of the owner of tokenA.
+       "tokenFrom": "str",    (string, required) One of the keys may be specified (id/symbol)
+       "amountFrom": n,       (numeric, required) tokenFrom coins amount
+       "to": "str",           (string, required) Address of the owner of tokenB.
+       "tokenTo": "str",      (string, required) One of the keys may be specified (id/symbol)
+       "maxPrice": n,         (numeric) Maximum acceptable price
+     }
+
+Result:
+"amount@tokenId"    (string) The string with amount result of poolswap in format AMOUNT@TOKENID.
+```
+
+Examples:    
+`> defi-cli testpoolswap "{\"from\":\"MyAddress\",\"tokenFrom\":\"MyToken1\",\"amountFrom\":\"0.001\",\"to\":\"Address\",\"tokenTo\":\"Token2\",\"maxPrice\":\"0.01\"}"`  
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "testpoolswap", "params": ["{\"from\":\"MyAddress\",\"tokenFrom\":\"MyToken1\",\"amountFrom\":\"0.001\",\"to\":\"Address\",\"tokenTo\":\"Token2\",\"maxPrice\":\"0.01\"}"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
+
 ## listpoolshares 
 
 `( {"start":n,"including_start":bool,"limit":n} verbose )`

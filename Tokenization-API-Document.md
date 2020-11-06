@@ -38,52 +38,30 @@ Examples:
 `> defi-cli createtoken "{\"symbol\":\"MyToken\",\"collateralAddress\":\"address\"}" "[{\"txid\":\"id\",\"vout\":0}]"`  
 `> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createtoken", "params": ["{\"symbol\":\"MyToken\",\"collateralAddress\":\"address\"}" "[{\"txid\":\"id\",\"vout\":0}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
 
-## destroytoken 
-`"token" ( [{"txid":"hex","vout":n},...] ) `
-
-Creates (and submits to local node and network) a transaction destroying your token. Collateral will be unlocked.
-The first optional argument (may be empty array) is an array of specific UTXOs to spend. One of UTXO's must belong to the token's owner (collateral) address
-
-```
-Arguments:
-1. token                   (string, required) The tokens's symbol, id or creation tx
-2. inputs                  (json array, optional) A json array of json objects. Provide it if you want to spent specific UTXOs
-     [
-       {                   (json object)
-         "txid": "hex",    (string, required) The transaction id
-         "vout": n,        (numeric, required) The output number
-       },
-       ...
-     ]
-
-Result:
-"hash"                  (string) The hex-encoded hash of broadcasted transaction
-```
-
-Examples:  
-`> defi-cli destroytoken "symbol"`
-`> defi-cli destroytoken "symbol" "[{\"txid\":\"id\",\"vout\":0}]"`  
-`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "destroytoken", "params": ["symbol" "[{\"txid\":\"id\",\"vout\":0}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
-
 ## updatetoken 
 
-`{"token":"str","isDAT":bool} ( [{"txid":"hex","vout":n},...] )`
+`updatetoken "token" ( {"symbol":"str","name":"str","isDAT":bool,"mintable":bool,"tradeable":bool,"finalize":bool} [{"txid":"hex","vout":n},...] )`
 
 Creates (and submits to local node and network) a transaction of token promotion to isDAT or demotion from isDAT. Collateral will be unlocked.
-The first optional argument (may be empty array) is an array of specific UTXOs to spend. One of UTXO's must belong to the token's owner (collateral) address
+The second optional argument (may be empty array) is an array of specific UTXOs to spend. One of UTXO's must belong to the token's owner (collateral) address
 
 ```
 Arguments:
-1. metadata                (json object)
+1. token                     (string, required) The tokens's symbol, id or creation tx
+2. metadata                  (json object)
      {
-       "token": "str",     (string, required) The tokens's symbol, id or creation tx
-       "isDAT": bool,      (boolean, required) Token's 'isDAT' new property (bool)
+       "symbol": "str",      (string) New token's symbol, no longer than 8
+       "name": "str",        (string) New token's name (optional), no longer than 128
+       "isDAT": bool,        (boolean) Token's 'isDAT' property (bool, optional), default is 'False'
+       "mintable": bool,     (boolean) Token's 'Mintable' property (bool, optional)
+       "tradeable": bool,    (boolean) Token's 'Tradeable' property (bool, optional)
+       "finalize": bool,     (boolean) Lock token properties forever (bool, optional)
      }
-2. inputs                  (json array, optional) A json array of json objects. Provide it if you want to spent specific UTXOs
+3. inputs                    (json array, optional) A json array of json objects. Provide it if you want to spent specific UTXOs
      [
-       {                   (json object)
-         "txid": "hex",    (string, required) The transaction id
-         "vout": n,        (numeric, required) The output number
+       {                     (json object)
+         "txid": "hex",      (string, required) The transaction id
+         "vout": n,          (numeric, required) The output number
        },
        ...
      ]
@@ -92,9 +70,9 @@ Result:
 "hash"                  (string) The hex-encoded hash of broadcasted transaction
 ```
 
-Examples:  
-`> defi-cli updatetoken "{\"token\":\"DFI\", \"isDAT\":true}" "[{\"txid\":\"id\",\"vout\":0}]"`  
-`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "updatetoken", "params": ["{\"token\":\"DFI\", \"isDAT\":true}" "[{\"txid\":\"id\",\"vout\":0}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
+Examples:
+`> defi-cli updatetoken "token {\"isDAT\":true}" "[{\"txid\":\"id\",\"vout\":0}]"`
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "updatetoken", "params": ["token {\"isDAT\":true}" "[{\"txid\":\"id\",\"vout\":0}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
 
 ## listtokens 
 

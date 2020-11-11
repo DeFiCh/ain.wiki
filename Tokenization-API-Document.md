@@ -11,7 +11,7 @@ The first optional argument (may be empty array) is an array of specific UTXOs t
 Arguments:
 1. metadata                           (json object)
      {
-       "symbol": "str",               (string, required) Token's symbol (unique), no longer than 8
+       "symbol": "str",               (string, required) Token's symbol, no longer than 8, will automatically append numberical id
        "name": "str",                 (string) Token's name (optional), no longer than 128
        "isDAT": bool,                 (boolean) Token's 'isDAT' property (bool, optional), default is 'False'
        "decimal": n,                  (numeric) Token's decimal places (optional, fixed to 8 for now, unchecked)

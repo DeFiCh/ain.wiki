@@ -164,24 +164,6 @@ Examples:
 `> defi-cli spv_rescan 600000`  
 `> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "spv_rescan", "params": [600000] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
 
-## spv_rescan 
-
-`( height )`
-
-Rescan from block height...
-
-```
-Arguments:
-1. height    (numeric) Block height or ('tip' minus 'height') if negative).
-
-Result:
-"none"                  Returns nothing
-```
-
-Examples:  
-`> defi-cli spv_rescan 600000`  
-`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "spv_rescan", "params": [600000] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
-
 ## spv_sendrawtx 
 
 `"rawtx"`

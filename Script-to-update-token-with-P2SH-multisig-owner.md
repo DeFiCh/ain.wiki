@@ -30,3 +30,6 @@ Must be a UTXO that belongs to the token owner with at least 0.0001 DFI for the 
 Be careful specifying the amount, the fee will be deducted and the rest sent back to the owner address, any difference between the to will end up as the miner fee. Set the amount to 1 DFI for a 10 DFI UTXO and the miner will get 9.0001 DFI.
 
 `'[{"txid":"TXID","vout":0,"amount":"0.00000000"}]'`
+
+### Link to the script
+https://github.com/Bushstar/defi-python-scripts/blob/master/multisig_updatetoken.py

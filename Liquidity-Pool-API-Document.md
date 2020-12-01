@@ -1,72 +1,5 @@
 # Liquidity Pool API Documentation
 
-## createpoolpair 
-
-`( {"tokenA":"str","tokenB":"str","commission":n,"status":bool,"ownerAddress":"str","pairSymbol":"str"} [{"txid":"hex","vout":n},...] )`
-
-Creates (and submits to local node and network) a poolpair transaction with given metadata.
-The second optional argument (may be empty array) is an array of specific UTXOs to spend.
-
-```
-Arguments:
-1. metadata                      (json object)
-     {
-       "tokenA": "str",          (string, required) One of the keys may be specified (id/symbol)
-       "tokenB": "str",          (string, required) One of the keys may be specified (id/symbol)
-       "commission": n,          (numeric, required) Pool commission, up to 10^-8
-       "status": bool,           (boolean, required) Pool Status: True is Active, False is Restricted
-       "ownerAddress": "str",    (string, required) Address of the pool owner.
-       "pairSymbol": "str",      (string) Pair symbol (unique), no longer than 8
-     }
-2. inputs                        (json array, optional) A json array of json objects
-     [
-       {                         (json object)
-         "txid": "hex",          (string, required) The transaction id
-         "vout": n,              (numeric, required) The output number
-       },
-       ...
-     ]
-
-Result:
-"hash"                  (string) The hex-encoded hash of broadcasted transaction
-```
-
-Examples:  
-`> defi-cli createpoolpair "{\"tokenA\":\"MyToken1\",\"tokenB\":\"MyToken2\",\"commission\":\"0.001\",\"status\":\"True\",\"ownerAddress\":\"Address\"}" "[{\"txid\":\"id\",\"vout\":0}]"`  
-`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createpoolpair", "params": ["{\"tokenA\":\"MyToken1\",\"tokenB\":\"MyToken2\",\"commission\":\"0.001\",\"status\":\"True\",\"ownerAddress\":\"Address\"}" "[{\"txid\":\"id\",\"vout\":0}]" ] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
-
-## updatepoolpair 
-`( {"pool":"str","status":bool,"commission":n,"ownerAddress":"str"} [{"txid":"hex","vout":n},...] ) `
-
-Creates (and submits to local node and network) a pool status update transaction.
-The second optional argument (may be empty array) is an array of specific UTXOs to spend. One of UTXO's must belong to the pool's owner (collateral) address
-
-```
-Arguments:
-1. metadata                      (json object)
-     {
-       "pool": "str",            (string, required) The pool's symbol, id or creation tx
-       "status": bool,           (boolean) Pool Status new property (bool)
-       "commission": n,          (numeric) Pool commission, up to 10^-8
-       "ownerAddress": "str",    (string) Address of the pool owner.
-     }
-2. inputs                        (json array, optional) A json array of json objects
-     [
-       {                         (json object)
-         "txid": "hex",          (string, required) The transaction id
-         "vout": n,              (numeric, required) The output number
-       },
-       ...
-     ]
-
-Result:
-"hash"                  (string) The hex-encoded hash of broadcasted transaction
-```
-
-Examples:  
-`> defi-cli updatepoolpair "{"pool":"POOL","status":true,"commission":0.01,"ownerAddress":"Address"}" "[{"txid":"id","vout":0}]"` 
-`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "updatepoolpair", "params": ["{"pool":"POOL","status":true,"commission":0.01,"ownerAddress":"Address"}" "[{"txid":"id","vout":0}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
-
 ## listpoolpairs 
 
 `( {"start":n,"including_start":bool,"limit":n} verbose )`
@@ -252,3 +185,70 @@ Result:
 Examples:  
 `> defi-cli listpoolshares {"start":128} False`  
 `> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "listpoolshares", "params": [{"start":128} False] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`  
+
+## createpoolpair 
+
+`( {"tokenA":"str","tokenB":"str","commission":n,"status":bool,"ownerAddress":"str","pairSymbol":"str"} [{"txid":"hex","vout":n},...] )`
+
+Creates (and submits to local node and network) a poolpair transaction with given metadata.
+The second optional argument (may be empty array) is an array of specific UTXOs to spend.
+
+```
+Arguments:
+1. metadata                      (json object)
+     {
+       "tokenA": "str",          (string, required) One of the keys may be specified (id/symbol)
+       "tokenB": "str",          (string, required) One of the keys may be specified (id/symbol)
+       "commission": n,          (numeric, required) Pool commission, up to 10^-8
+       "status": bool,           (boolean, required) Pool Status: True is Active, False is Restricted
+       "ownerAddress": "str",    (string, required) Address of the pool owner.
+       "pairSymbol": "str",      (string) Pair symbol (unique), no longer than 8
+     }
+2. inputs                        (json array, optional) A json array of json objects
+     [
+       {                         (json object)
+         "txid": "hex",          (string, required) The transaction id
+         "vout": n,              (numeric, required) The output number
+       },
+       ...
+     ]
+
+Result:
+"hash"                  (string) The hex-encoded hash of broadcasted transaction
+```
+
+Examples:  
+`> defi-cli createpoolpair "{\"tokenA\":\"MyToken1\",\"tokenB\":\"MyToken2\",\"commission\":\"0.001\",\"status\":\"True\",\"ownerAddress\":\"Address\"}" "[{\"txid\":\"id\",\"vout\":0}]"`  
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "createpoolpair", "params": ["{\"tokenA\":\"MyToken1\",\"tokenB\":\"MyToken2\",\"commission\":\"0.001\",\"status\":\"True\",\"ownerAddress\":\"Address\"}" "[{\"txid\":\"id\",\"vout\":0}]" ] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`
+
+## updatepoolpair 
+`( {"pool":"str","status":bool,"commission":n,"ownerAddress":"str"} [{"txid":"hex","vout":n},...] ) `
+
+Creates (and submits to local node and network) a pool status update transaction.
+The second optional argument (may be empty array) is an array of specific UTXOs to spend. One of UTXO's must belong to the pool's owner (collateral) address
+
+```
+Arguments:
+1. metadata                      (json object)
+     {
+       "pool": "str",            (string, required) The pool's symbol, id or creation tx
+       "status": bool,           (boolean) Pool Status new property (bool)
+       "commission": n,          (numeric) Pool commission, up to 10^-8
+       "ownerAddress": "str",    (string) Address of the pool owner.
+     }
+2. inputs                        (json array, optional) A json array of json objects
+     [
+       {                         (json object)
+         "txid": "hex",          (string, required) The transaction id
+         "vout": n,              (numeric, required) The output number
+       },
+       ...
+     ]
+
+Result:
+"hash"                  (string) The hex-encoded hash of broadcasted transaction
+```
+
+Examples:  
+`> defi-cli updatepoolpair "{"pool":"POOL","status":true,"commission":0.01,"ownerAddress":"Address"}" "[{"txid":"id","vout":0}]"` 
+`> curl --user myusername --data-binary '{"jsonrpc": "1.0", "id":"curltest", "method": "updatepoolpair", "params": ["{"pool":"POOL","status":true,"commission":0.01,"ownerAddress":"Address"}" "[{"txid":"id","vout":0}]"] }' -H 'content-type: text/plain;' http://127.0.0.1:8554/`

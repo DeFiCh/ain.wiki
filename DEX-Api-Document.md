@@ -1,10 +1,13 @@
-CMC API Endpoints
+# DEX API Endpoints
 
-C1: Uniswap Sample
+## C1: Uniswap Sample
 
 Endpoint: https://api.defichain.io/v1/listswaps
+
 Query params:
-network: mainnet(default)/testnet
+
+* network: mainnet(default)/testnet
+
 Sample output: 
 ```
 {
@@ -44,13 +47,16 @@ Sample output:
 }
 ```
 
-C3: Yield Farming Sample
+## C3: Yield Farming Sample
+
 Endpoint: https://api.defichain.io/v1/listyieldfarming
+
 Query params:
-network: mainnet/testnet,  mainnet by default
-start: n  (numeric) Optional first key to iterate from, in lexicographical order. Typically, it's set to last ID from previous request.
-including_start: bool (Boolean) If true, then iterate including starting position. False by default
-limit: n (numeric) Maximum number of pools to return, 100 by default
+* network: mainnet/testnet,  mainnet by default
+* start: n  (numeric) Optional first key to iterate from, in lexicographical order. Typically, it's set to last ID from previous request.
+* including_start: bool (Boolean) If true, then iterate including starting position. False by default
+* limit: n (numeric) Maximum number of pools to return, 100 by default
+
 Sample output: 
 ```
 {

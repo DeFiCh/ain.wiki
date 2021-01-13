@@ -8,7 +8,7 @@
 
 ## Create Anchor without tool
 
-Using this method need to setup the BRChainParams parameters in the source code first, then compile the source code and run it as a DeFi Chain node.
+Using this method will use the below data struct to connect to bitcoin mainnet or testnet to create anchor.
 
 ```
 typedef struct {
@@ -26,6 +26,8 @@ typedef struct {
     char const * const bech32;
 } BRChainParams;
 ```
+
+The mainnet bitcoin parameters is in data struct `BRMainNetParamsRecord`, testnet parameters is in data struct `BRTestNetParamsRecord`.
 
 The anchor is created with API command `spv_createanchor`. The first and second parameters are compulsary. An example on regtest
 

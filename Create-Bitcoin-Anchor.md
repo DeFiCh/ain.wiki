@@ -4,7 +4,40 @@
 
 1. The blockchain nodes much start `defid` with `-spv` enabled. If test on testnet, also need to enable `-spv_testnet` option. If test on regtest, then need to enable `-fakespv`.
 
-1. If create anchor on bitcoin mainnet, then need to run a bitcoin node. If create anchor on bitcoin testnet, then need to run a bitcoin testnet node.
+1. If create anchor using the `defi-btc-anchorer` tool, then need to run a bitcoin node. If create anchor on bitcoin testnet, then need to run a bitcoin testnet node.
+
+## Check DeFiChain node SPV status
+
+Before create anchor, it is recommended to using command to check the SPV status
+
+1. `spv_syncstatus` to check the spv sync status, it should return some results like below, the `connected` should be true.
+
+```
+{
+  "connected": true,
+  "current": 1937475,
+  "estimated": 1937475
+}
+```
+
+2. `spv_listanchorauths`, to list anchor auths, it is the quorum team to verify the anchor, so it should not be empty. If it empty, then need to wait for 15 blocks to let your node to receive the anchor auths message.
+
+```
+[
+  {
+    "blockHeight": 232440,
+    "blockHash": "3acdf9c999a543e08b840485e04cd846c33ab59ebc3e596efc105019f8a87ef4",
+    "creationHeight": 232725,
+    "signers": 4,
+    "signees": [
+      "7MYdTGv3bv3z65ai6y5J1NFiARg8PYu4hK",
+      "7KEu9JMKCx6aJ9wyg138W3p42rjg19DR5D",
+      "7GULFtS6LuJfJEikByKKg8psscg84jnfHs",
+      "78MWNEcAAJxihddCw1UnZD8T7fMWmUuBro"
+    ]
+  }
+]
+```
 
 ## Create Anchor without tool
 
@@ -29,7 +62,18 @@ typedef struct {
 
 The mainnet bitcoin parameters is in data struct `BRMainNetParamsRecord`, testnet parameters is in data struct `BRTestNetParamsRecord`.
 
-The anchor is created with API command `spv_createanchor`. The first and second parameters are compulsary. An example on regtest
+The anchor is created with API command `spv_createanchor`. The first and second parameters are compulsary. Take node the first parameter details are all from bitcoin blockchain.
+
+```
+{
+  "txid": "hex",       (string, required) The transaction id of the bitcoin UTXO to spend
+  "vout": n,           (numeric, required) The output index to spend in UTXO
+  "amount": n,         (numeric, required) Amount of output in satoshis
+  "privkey": "str",    (string, required) WIF private key of bitcoin for signing this output
+}
+```
+
+An example on regtest
 
 ```
 ./defi-cli -regtest -rpcport=19554 spv_createanchor "[{\"txid\":\"528e61b53dcf04448693247866198ed0cf6488c42eb4f493f25da251f0a3af59\",\"vout\":3,\"amount\":10000,\"privkey\":\"your_private_key\"}]" mswsMVsyGMj1FzDMbbxw2QW3KvQAv2FKiy true 5000
@@ -43,13 +87,17 @@ Example on testnet:
 
 ## Create Anchor with tool
 
-We have an automation tool to create anchor.
+We have an automation tool to create anchor. It is convenient if user want to create anchor periodically.
 
 ```
 git clone https://github.com/DeFiCh/defi-btc-anchorer.git
 ```
 
-Follow the readme to setup the parameter in `config.toml` then use the tool to create anchor, there is no need to change the DeFi Chain source code.
+Follow the readme to setup the parameter in `config.toml` then use the tool to create anchor. Below is the command to create an anchor every one hour (3600 seconds is an hour).
+
+```
+./main.py --config ./config.toml --repeat 3600
+```
 
 ## Check Create Anchor Result
 

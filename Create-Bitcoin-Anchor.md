@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-1. The blockchain nodes much start `defid` with `-spv` enabled. If test on testnet, also need to enable `-spv_testnet` option. If test on regtest, then need to enable `-fakespv`.
+1. The blockchain nodes much start `defid` with `-spv` enabled.
 
 1. If create anchor using the `defi-btc-anchorer` tool, then need to run a bitcoin node. If create anchor on bitcoin testnet, then need to run a bitcoin testnet node.
 

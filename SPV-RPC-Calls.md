@@ -42,7 +42,7 @@ Results
 </pre>
 ### spv_createanchor
 Creates (and optional submits to bitcoin blockchain) an anchor tx with latest possible (every 15th) authorized blockhash. The first argument is the specific UTXOs to spend.  
-
+<pre>
 Arguments  
 inputs                    JSON array of objects containing  
     txid                  string    The transaction id of the bitcoin UTXO to spend  
@@ -56,20 +56,20 @@ feerate                   number    Feerate (satoshis) per 1000 bytes (Default =
 Results  
 txHex                     string    The hex-encoded raw transaction with signature(s)  
 txHash                    string    The hex-encoded transaction hash  
-
+</pre>
 ### spv_createanchortemplate
 Creates an anchor tx template with latest possible (every 15th) authorized blockhash.  
-
+<pre>
 Argument  
 rewardAddress             string    User's P2PKH address (in DeFi chain) for reward  
 
 Result  
 txHex                     string    The hex-encoded raw transaction with signature(s)  
-
+</pre>
 ### spv_createhtlc
 Creates a Bitcoin address whose funds can be unlocked with a seed or as a refund.  
 It returns a json object with the address and redeemScript.  
-
+<pre>
 Arguments  
 seller_key                string    The public key of the possessor of the seed  
 refund_key                string    The public key of the recipient of the refund  
@@ -81,10 +81,10 @@ Results
     address               string    The value of the new Bitcoin address.  
     redeemscript          string    The string value of the hex-encoded redemption script  
 }  
-
+</pre>
 ### spv_decodehtlcscript
 Decode and return value in a HTLC redeemscript  
-
+<pre>
 Argument  
 redeemscript              string    The HTLC redeemscript  
 
@@ -95,13 +95,13 @@ Results
     blocks                number    Locktime in number of blocks  
     hash                  string    Hash of the seed  
 }  
-
+</pre>
 ### spv_dumpprivkey
 Reveals the private key corresponding to 'address'  
-
+<pre>
 Argument  
 address                   string    The BTC address for the private key  
 
 Result  
 key                       string    The private key  
-
+</pre>

@@ -41,7 +41,9 @@ Results
 }  
 </pre>
 ### spv_createanchor
-Creates (and optional submits to bitcoin blockchain) an anchor tx with latest possible (every 15th) authorized blockhash. The first argument is the specific UTXOs to spend.  
+Creates (and optional submits to bitcoin blockchain) an anchor  
+tx with latest possible (every 15th) authorized blockhash. The  
+first argument is the specific UTXOs to spend.  
 <pre>
 Arguments  
 inputs                    JSON array of objects containing  
@@ -161,4 +163,64 @@ txhash                    string    Hash of tx to look for
 
 Result
 count                     number    Tx confirmations. Zero if not confirmed yet (mempooled?) and -1 if not found
+</pre>
+### spv_listanchors
+List anchors (if any)
+<pre>
+Arguments
+minBtcHeight              number    min btc height, optional (default = -1)
+maxBtcHeight              number    max btc height, optional (default = -1)"
+minConfs                  number    min anchor confirmations, optional (default = -1)
+maxConfs                  number    mimaxn anchor confirmations, optional (default = -1)
+
+Result
+array                     Returns array of anchors
+</pre>
+### spv_listanchorauths
+List anchor auths (if any)
+<pre>
+Result
+array                     Returns array of anchor auths
+</pre>
+### spv_listanchorrewardconfirms
+List anchor reward confirms (if any)
+<pre>
+Result
+array                     Returns array of anchor confirms
+</pre>
+### spv_listanchorauths
+List anchor rewards (if any)
+<pre>
+Result
+array                     Returns array of anchor rewards
+</pre>
+### spv_listanchorsunrewarded
+List anchors that have yet to be paid
+<pre>
+Result
+array                     Returns array of unrewarded anchors
+</pre>
+### spv_listanchorspending
+List pending anchors (if any). Pending anchors are waiting on  
+chain context to be fully validated, for example, anchors read  
+from SPV while the blockchain is still syncing.  
+<pre>
+Result
+array                     Returns array of pending anchors
+</pre>
+### spv_listhtlcoutputs
+List all outputs related to HTLC addresses in the wallet
+<pre>
+Argument
+address                   string    HTLC address to filter results
+
+Result
+array                     JSON array of transaction details
+  txid                    string    The transaction id
+  vout                    number    Output relating to the HTLC address\
+  address                 string    HTLC address
+  confirms                number    Number of confirmations
+    spent                 JSON object containing spent info
+    txid                  string    Transaction id spending this output
+    confirms              number    Number of spent confirmations
 </pre>

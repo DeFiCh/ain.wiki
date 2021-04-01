@@ -29,7 +29,7 @@
 Claims all coins in HTLC address  
 
 Arguments  
-scriptaddress             string    HTLC address  
+scriptaddress             string    HTLC address  
 destinationaddress        string    Destination for funds in the HTLC  
 seed                      string    Seed that was used to generate the hash in the HTLC  
 feerate                   number    Feerate (satoshis) per KB (Default: 10000)  

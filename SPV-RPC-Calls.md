@@ -36,8 +36,8 @@ feerate                   number    Feerate (satoshis) per KB (Default: 10000)
 
 Results  
 {  
-    txid                  string    The transaction id  
-    sendmessage           string    Send message result  
+  txid                    string    The transaction id  
+  sendmessage             string    Send message result  
 }  
 </pre>
 ### spv_createanchor
@@ -223,4 +223,61 @@ array                     JSON array of transaction details
     spent                 JSON object containing spent info
     txid                  string    Transaction id spending this output
     confirms              number    Number of spent confirmations
+</pre>
+### spv_listtransactions
+Returns an array of all Bitcoin transaction hashes
+<pre>
+Result
+array                     array of string
+  txid                    string    The transaction id
+</pre>
+### spv_refundhtlc
+Refunds all coins in HTLC address 
+<pre>
+Arguments  
+scriptaddress             string    HTLC address  
+destinationaddress        string    Destination for funds in the HTLC  
+feerate                   number    Feerate (satoshis) per KB (Default: 10000)  
+
+Results  
+{  
+  txid                    string    The transaction id  
+  sendmessage             string    Send message result  
+}  
+</pre>
+### spv_rescan
+Rescan from block height.
+<pre>
+Argument
+height                    number    Block height or ('tip' minus 'height') if negative)
+</pre>
+### spv_sendrawtx
+Sending raw tx to Bitcoin blockchain
+<pre>
+Argument
+rawtx                    string    The hex-encoded raw transaction with signature
+</pre>
+### spv_sendtoaddress
+Send a Bitcoin amount to a given address.
+<pre>
+Arguments
+address                  string    The Bitcoin address to send to
+amount                   number    The amount in BTC to send. eg 0.1
+feerate                  number    Feerate (satoshis) per KB (Default: 10000)
+
+Results
+{  
+  txid                   string    The transaction id  
+  sendmessage            string    Send message result  
+}  
+</pre>
+### spv_syncstatus
+Returns spv sync status
+<pre>
+Results
+{  
+  connected              bool     Connection status  
+  current                number   Last synced block
+  estimated              number   Estimated chain height (as reported by peers)
+}  
 </pre>

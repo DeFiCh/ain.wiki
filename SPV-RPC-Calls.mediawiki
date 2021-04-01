@@ -29,10 +29,10 @@
 Claims all coins in HTLC address  
 
 Arguments  
-scriptaddress&nbsp;&nbsp;string    HTLC address  
-destinationaddress&nbsp;&nbsp;string    Destination for funds in the HTLC  
-seed&nbsp;&nbsp;&nbsp;&nbsp;string    Seed that was used to generate the hash in the HTLC  
-feerate&nbsp;&nbsp;&nbsp;&nbsp;number    Feerate (satoshis) per KB (Default: 10000)  
+scriptaddress             string    HTLC address  
+destinationaddress        string    Destination for funds in the HTLC  
+seed                      string    Seed that was used to generate the hash in the HTLC  
+feerate                   number    Feerate (satoshis) per KB (Default: 10000)  
 
 Results  
 {  

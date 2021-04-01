@@ -27,10 +27,10 @@
 
 ### spv_claimhtlc
 Claims all coins in HTLC address  
-
+<pre>
 Arguments  
-scriptaddress             string    HTLC address  
-destinationaddress        string    Destination for funds in the HTLC  
+scriptaddress             string    HTLC address  
+destinationaddress        string    Destination for funds in the HTLC  
 seed                      string    Seed that was used to generate the hash in the HTLC  
 feerate                   number    Feerate (satoshis) per KB (Default: 10000)  
 
@@ -39,7 +39,7 @@ Results
     txid                  string    The transaction id  
     sendmessage           string    Send message result  
 }  
-
+</pre>
 ### spv_createanchor
 Creates (and optional submits to bitcoin blockchain) an anchor tx with latest possible (every 15th) authorized blockhash. The first argument is the specific UTXOs to spend.  
 

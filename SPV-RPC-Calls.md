@@ -105,3 +105,60 @@ address                   string    The BTC address for the private key
 Result  
 key                       string    The private key  
 </pre>
+### spv_estimateanchorcost
+Estimates current anchor cost with default fee, one input and one change output.
+<pre>
+Argument
+feerate                   number    Feerate (satoshis) per 1000 bytes (Default = 1000)
+
+Result
+cost                      number    Estimated anchor cost (satoshis)
+</pre>
+### spv_getaddresspubkey
+Return raw pubkey for Bitcoin address if in SPV wallet
+<pre>
+Argument
+address                   string    Bitcoin address
+
+Result
+pubkey                    string    Raw pubkey hex
+</pre>
+### spv_getbalance
+Returns the Bitcoin balance of the SPV wallet
+<pre>
+Result
+amount                    number    The total amount in BTC received in the SPV wallet
+</pre>
+### spv_gethtlcseed
+Returns the HTLC secret if available
+<pre>
+Argument
+address                   string    HTLC address
+
+Result
+secret                    string    Returns HTLC seed
+</pre>
+### spv_getnewaddress
+Creates and adds a Bitcoin address to the SPV wallet
+<pre>
+Result
+address                   string    Returns a new Bitcoin address
+</pre>
+### spv_getrawtransaction
+Return the raw transaction data
+<pre>
+Argument
+txid                      string    The transaction id
+
+Result
+data                      string    The serialized, hex-encoded data for 'txid'
+</pre>
+### spv_gettxconfirmations
+Reports tx confirmations (if any)...
+<pre>
+Argument
+txhash                    string    Hash of tx to look for
+
+Result
+count                     number    Tx confirmations. Zero if not confirmed yet (mempooled?) and -1 if not found
+</pre>

@@ -75,13 +75,15 @@ It returns a json object with the address and redeemScript.
 Arguments  
 seller_key                string    The public key of the possessor of the seed  
 refund_key                string    The public key of the recipient of the refund  
-hash                      string    SHA256 hash of the seed  
 timeout                   string    Timeout of the contract (denominated in blocks) relative to its placement in the blockchain  
+hash                      string    SHA256 hash of the seed. If none provided one will be generated  
 
 Results  
 {  
     address               string    The value of the new Bitcoin address.  
-    redeemscript          string    The string value of the hex-encoded redemption script  
+    redeemscript          string    Hex-encoded redemption script  
+    seed                  string    Hex-encoded seed if no seed provided
+    seedhash              string    Hex-encoded seed hash if no seed provided  
 }  
 </pre>
 ### spv_decodehtlcscript

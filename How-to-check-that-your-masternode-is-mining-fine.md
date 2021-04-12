@@ -24,3 +24,8 @@
     2021-04-12T02:36:09Z CreateNewBlock(): block weight: 10013 txs: 7 fees: 1896778 sigops 416
     2021-04-12T02:36:09Z CreateNewBlock(): block weight: 10013 txs: 7 fees: 1896778 sigops 416
     ```
+
+
+### Tips
+
+Take note that your `debug.log` would get really huge really quick with staking logging turned on, you might want to set up log rotation or turn off staking logging after you are verified that your masternode is mining okay.

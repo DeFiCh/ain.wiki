@@ -4,7 +4,7 @@ Performing an interchain exchange between DeFiChain and Bitcoin requires several
 
 This tutorial will teach you how to use the Interchain Exchange through the command line interface.
 
-### Selling DFI to Bitcoin
+### Creating an order, Selling DFI for Bitcoin
 
 1. Firstly, the DeFiChain HTLC creator will need to generate a seed/hash pair, here is some Javascript code to generate a seed/hash pair:
 ```
@@ -30,7 +30,7 @@ Alternatively, you may skip this step, and omit the hash in step 4, the node wil
 
 5. Run `icx_listorders` again until you see an external HTLC posted for your order. Once it's posted claim it using the seed by doing `spv_claimhtlc EXT_HTLC_ADDRESS YOUR_SPV_ADDRESS YOUR_SEED 2000`
 
-### Selling Bitcoin to DFI
+### Creating an order, Selling Bitcoin for DFI
 
 1. Firstly, the Bitcoin HTLC creator will need to generate a seed/hash pair, here is some Javascript code to generate a seed/hash pair:
 ```
@@ -55,3 +55,21 @@ Alternatively, you may skip this step, and omit the hash in step 4, the node wil
 4. Run `icx_listorders` and observe if you have an offer. Once you have an offer, create the Bitcoin HTLC using: `spv_createhtlc OTHER_PUBKEY YOUR_PUBKEY 30 YOUR_HASH`
 
 5. Run `icx_listorders` again until you see a DeFiChain HTLC posted for your order. Once it's posted claim it using the seed by doing `icx_claimdfchtlc {"dfchtlcTx": HTLC_TXID, "amount": 0.00000001, "seed": YOUR_SEED}`
+
+### Making an offer, Selling Bitcoin for DFI
+
+1. Firstly, list orders using `icx_listorders`
+
+2. Make an offer for the order you want using `icx_makeoffer {"orderTx": orderTxId, "amount": 1, "receiveAddress": YOUR_DFI_ADDRESS, "ownerAddress": YOUR_DFI_ADDRESS}`
+
+3. Submit HTLC on BTC side `spv_createhtlc spvReceiverPubKey spvSenderPubKey 15`. You will receive some info regarding the HTLC properties.
+
+4. Send Bitcoin to the HTLC address using `spv_sendtoaddress`.
+
+5. Submit the Bitcoin HTLC to DeFiChain using `icx_submitexthtlc {"offerTx": OFFER_TX_ID, "amount": 1, 
+        "htlcScriptAddress": BITCOIN_HTLC_SCRIPT_ADDRESS, "hash": YOUR_HASH, "ownerPubkey": YOUR_SPV_PUBKEY, 
+        "timeout": 15}`
+
+6. Wait for the seller to claim your HTLC, once they do, you can get the seed using `spv_gethtlcseed BITCOIN_HTLC_ADDRESS`
+
+7. List HTLCs on DeFiChain and claim the DeFiChain HTLC using `icx_claimdfchtlc {"dfchtlcTx": DFC_HTLC_TX, "amount": 0.1, "seed": HTLC_SEED}`

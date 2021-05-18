@@ -1,6 +1,6 @@
 Logs for Eunos testnet testings.
 
-Test status:
+### Test status
 
 - [ ] ICX & Atomic swap
 - [ ] New emission rate and foundation destruction

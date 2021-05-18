@@ -1,82 +1,56 @@
+### Warning: Interchain Exchange is in testing phase and is an experimental feature.
+
+Performing an interchain exchange between DeFiChain and Bitcoin requires several steps. Please see the pinkpaper for an overview to understand the flow required: (Interchain Exchange Pinkpaper)[https://github.com/DeFiCh/pinkpaper/tree/main/interchain-exchange]
+
+This tutorial will teach you how to use the Interchain Exchange through the command line interface.
+
+### Selling DFI to Bitcoin
+
+1. Firstly, the DeFiChain HTLC creator will need to generate a seed/hash pair, here is some Javascript code to generate a seed/hash pair:
 ```
-const seedHashPair = createSeedHashPair();
-    const seed = seedHashPair.seed;
-    const hash = seedHashPair.hash;
-    console.log(`Seed/Hash generated: ${seed}/${hash}`);
-    const spvAddressSender = "SPV_ADDRESS";
-    const dfcHtlcTimeout = 500;
-    const extHtlcTimeout = 15;
+import { createHash } from "https://deno.land/std@0.74.0/hash/mod.ts";
+import { cryptoRandomString } from "https://deno.land/x/crypto_random_string@1.0.0/mod.ts"
+import { decodeString } from "https://deno.land/std/encoding/hex.ts"
 
-    // Convert some UTXO DFI to Account DFI
-    await waitConfirmation(await rpcMethod('utxostoaccount', [{ [ownerAddress]: '100@0' }]));
-
-    const newAddressSpv = (await rpcMethod('spv_getnewaddress')).result;
-    console.log(`New SPV address generated: ${newAddressSpv}`);
-
-    const spvReceiverPubKey = (await rpcMethod('spv_getaddresspubkey', [newAddressSpv])).result;
-
-    // Create order
-    const orderObj = await rpcMethod('icx_createorder',  [{"tokenFrom": 0, "chainTo":"BTC","ownerAddress": ownerAddress,"amountFrom":30,"orderPrice":0.1,"expiry":1000, "receivePubkey": spvReceiverPubKey}]);
-    const orderTxId = await waitConfirmation(orderObj.result);
-
-    const newAddress = (await rpcMethod('getnewaddress')).result;
-    console.log(`New address generated: ${newAddress}`);
-
-    // Convert some UTXO DFI to Account DFI
-    await waitConfirmation(await rpcMethod('utxostoaccount', [{ [newAddress]: '100@0' }]));
-
-    // Get pub key of address
-    const newAddressPubKey = (await rpcMethod('getaddressinfo', [newAddress])).result.pubkey;
-
-    // Make offer
-    const offerTxId = await waitConfirmation((await rpcMethod('icx_makeoffer',  [{"orderTx": orderTxId,"amount": 1,
-        "receiveAddress": newAddress, "ownerAddress": newAddress}])).result);
-
-    // Submit HTLC on DFC side
-    const htlcTxId = await waitConfirmation((await rpcMethod('icx_submitdfchtlc',  [{"offerTx": offerTxId, "amount": 10, 
-        "hash": hash, "receiveAddress": newAddress, "receivePubkey": newAddressPubKey, "timeout": dfcHtlcTimeout}])).result);
-
-    const spvSenderPubKey = (await rpcMethod('spv_getaddresspubkey', [spvAddressSender])).result;
-    console.log(`spvReceiverPubKey: ${spvReceiverPubKey}`);
-    console.log(`spvSenderPubKey: ${spvSenderPubKey}`);
+export const createSeedHashPair = () => {
+    const seed = cryptoRandomString({length: 64});
+    let hash = createHash('sha256');
+    hash.update(decodeString(seed));
     
-    // Submit HTLC on BTC side
-    const spvHtlc = await waitSPVConnected(async () => {
-        return await rpcMethod('spv_createhtlc', [spvReceiverPubKey, spvSenderPubKey, `${extHtlcTimeout}`, hash], false, true);
-    });
-    
-    const spvHtlcInfo = spvHtlc.result;
-    console.log(`SPV HTLC info: ${JSON.stringify(spvHtlcInfo)}`);
-
-    // Send money to HTLC script address
-    await waitSPVConnected(async () => {
-        return await rpcMethod('spv_sendtoaddress',  [spvHtlcInfo.address, 0.00002], true, true);
-    });
-
-    // List HTLC outputs
-    const spvHtlcOutputsResult = await rpcMethod('spv_listhtlcoutputs');
-    console.log(`SPV HTLC outputs: ${JSON.stringify(spvHtlcOutputsResult, null, 2)}`);
-    
-    // Submit external HTLC
-    await waitConfirmation((await rpcMethod('icx_submitexthtlc', [{"offerTx": offerTxId, "amount": 1, 
-        "htlcScriptAddress": spvHtlcInfo.address, "hash": hash, "ownerPubkey": spvReceiverPubKey, 
-        "timeout": extHtlcTimeout}])).result);
-
-    // List HTLCs
-    const listHTLC = await rpcMethod('icx_listhtlcs', [{"offerTx": offerTxId}]);
-    console.log(`HTLC list: ${JSON.stringify(listHTLC.result, null, 2)}`);
-
-    // Claim ext HTLC
-    await waitSPVConnected(async () => {
-        return await rpcMethod('spv_claimhtlc',  [spvHtlcInfo.address, newAddressSpv, seed, 2000], false, false);
-    });
-
-    // Get HTLC seed
-    const retrievedSeed = (await rpcMethod('spv_gethtlcseed',  [spvHtlcInfo.address])).result;
-
-    console.log(`Seed retrieved: ${JSON.stringify(retrievedSeed)}`);
-
-    // Claim DFC HTLC
-    await waitConfirmation((await rpcMethod('icx_claimdfchtlc',  
-        [{"dfchtlcTx": htlcTxId, "amount": 0.1, "seed": retrievedSeed}])).result);
+    return { seed: seed, hash: hash.toString('hex')};
+}
 ```
+Alternatively, you may skip this step, and omit the hash in step 4, the node will generate it for you.
+
+2. Generate an SPV address to receive your Bitcoin using `spv_getnewaddress` and get the pub key using `spv_getaddresspubkey ADDRESS`
+
+3. Create the order using `icx_createorder {"tokenFrom": 0, "chainTo":"BTC","ownerAddress": YOUR_DEFICHAIN_ADDRESS,"amountFrom":30,"orderPrice":0.1,"expiry":1000, "receivePubkey": YOUR_SPV_PUBKEY}`
+
+4. Run `icx_listorders` and observe if you have an offer. Once you have an offer, create the DeFiChain HTLC using: `icx_submitdfchtlc {"offerTx": offerTxId, "amount": 10, "hash": YOUR_HASH, "receiveAddress": newAddress, "receivePubkey": newAddressPubKey, "timeout": 500}`
+
+5. Run `icx_listorders` again until you see an external HTLC posted for your order. Once it's posted claim it using the seed by doing `spv_claimhtlc EXT_HTLC_ADDRESS YOUR_SPV_ADDRESS YOUR_SEED 2000`
+
+### Selling Bitcoin to DFI
+
+1. Firstly, the Bitcoin HTLC creator will need to generate a seed/hash pair, here is some Javascript code to generate a seed/hash pair:
+```
+import { createHash } from "https://deno.land/std@0.74.0/hash/mod.ts";
+import { cryptoRandomString } from "https://deno.land/x/crypto_random_string@1.0.0/mod.ts"
+import { decodeString } from "https://deno.land/std/encoding/hex.ts"
+
+export const createSeedHashPair = () => {
+    const seed = cryptoRandomString({length: 64});
+    let hash = createHash('sha256');
+    hash.update(decodeString(seed));
+    
+    return { seed: seed, hash: hash.toString('hex')};
+}
+```
+
+2. Create the order using `icx_createorder {"tokenTo": 0, "chainFrom":"BTC","ownerAddress": YOUR_DEFICHAIN_ADDRESS,"amountFrom":30,"orderPrice":0.1,"expiry": 1000}`
+
+3. Obtain your SPV pubkey using `spv_getaddresspubkey ADDRESS`
+
+4. Run `icx_listorders` and observe if you have an offer. Once you have an offer, create the Bitcoin HTLC using: `spv_createhtlc OTHER_PUBKEY YOUR_PUBKEY 30 YOUR_HASH`
+
+5. Run `icx_listorders` again until you see a DeFiChain HTLC posted for your order. Once it's posted claim it using the seed by doing `icx_claimdfchtlc {"dfchtlcTx": HTLC_TXID, "amount": 0.00000001, "seed": YOUR_SEED}`

@@ -1,6 +1,6 @@
 ### Warning: Interchain Exchange is in testing phase and is an experimental feature.
 
-Performing an interchain exchange between DeFiChain and Bitcoin requires several steps. Please see the pinkpaper for an overview to understand the flow required: (Interchain Exchange Pinkpaper)[https://github.com/DeFiCh/pinkpaper/tree/main/interchain-exchange]
+Performing an interchain exchange between DeFiChain and Bitcoin requires several steps. Please see the pinkpaper for an overview to understand the flow required: [Interchain Exchange Pinkpaper](https://github.com/DeFiCh/pinkpaper/tree/main/interchain-exchange)
 
 This tutorial will teach you how to use the Interchain Exchange through the command line interface.
 

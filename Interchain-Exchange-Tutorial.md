@@ -46,6 +46,7 @@ export const createSeedHashPair = () => {
     return { seed: seed, hash: hash.toString('hex')};
 }
 ```
+Alternatively, you may skip this step, and omit the hash in step 4, the node will generate it for you.
 
 2. Create the order using `icx_createorder {"tokenTo": 0, "chainFrom":"BTC","ownerAddress": YOUR_DEFICHAIN_ADDRESS,"amountFrom":30,"orderPrice":0.1,"expiry": 1000}`
 

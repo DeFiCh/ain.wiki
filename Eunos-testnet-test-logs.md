@@ -107,6 +107,24 @@ Seed retrieved: "829a2c735ce34675e79b930ab6169e199ec05e440f52165b879413b787803a1
 
 ## New emission rate and foundation destruction
 ## Oracle
+
+@monstrobishi
+
+```
+√ Completed: appointoracle
+√ Tx id: fbe2466b51bf1128f839ee662ea6aae3547bde9c8d2dda103946e8c91f65da2f confirmed
+√ Completed: setoracledata
+√ Tx id: fa771c7bdfe8b728b7e5c4f7c3ee2fe577f187f75d690909cbfb314a1de2f193 confirmed
+√ Completed: getoracledata
+Oracle data: {"weightage":1,"oracleid":"fbe2466b51bf1128f839ee662ea6aae3547bde9c8d2dda103946e8c91f65da2f","address":"76a914ad1eaafdd6edcf2260f28cb31e24117c240681ca88ac","priceFeeds":[{"token":"TESLA","currency":"EUR"},{"token":"TESLA","currency":"USD"}],"tokenPrices":[{"token":"TESLA","currency":"USD","amount":0.5,"timestamp":1621520613682}]}
+TESLA Price (Should see 0.5): 0.5
+√ Completed: setoracledata
+√ Tx id: 3832e155938ca1afd3330d1640911f47161c6b0551320a41b2fd3911424089e9 confirmed
+√ Completed: getoracledata
+Oracle data: {"weightage":1,"oracleid":"fbe2466b51bf1128f839ee662ea6aae3547bde9c8d2dda103946e8c91f65da2f","address":"76a914ad1eaafdd6edcf2260f28cb31e24117c240681ca88ac","priceFeeds":[{"token":"TESLA","currency":"EUR"},{"token":"TESLA","currency":"USD"}],"tokenPrices":[{"token":"TESLA","currency":"USD","amount":1,"timestamp":1621520715217}]}
+TESLA Price (Should see 1.0): 1
+```
+
 ## Burn tracking
 ## Lazy block reward calc and faster block sync
 ## Merkle root change

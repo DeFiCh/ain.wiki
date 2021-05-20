@@ -12,6 +12,99 @@ Logs for Eunos testnet testings.
 - [ ] Difficulty adjustment
 
 ## ICX and atomic swap
+
+@monstrobishi
+
+```
+Seed/Hash generated: 829a2c735ce34675e79b930ab6169e199ec05e440f52165b879413b787803a15/b2fa8cca3f26ff7fa13910f451aba904dd545fb45c07fa55b9ad4673d63a8851
+√ Completed: utxostoaccount
+"c317ef924073cde0baf4d11b8f0feccf5792db1edf32e39c09a9b85765946db7"
+√ Tx id: c317ef924073cde0baf4d11b8f0feccf5792db1edf32e39c09a9b85765946db7 confirmed
+√ Completed: spv_getnewaddress
+New SPV address generated: tb1qu3lshmncuyasyvre2u9zljw5yvl834kl6q0nhp
+√ Completed: spv_getaddresspubkey
+√ Completed: icx_createorder
+"8d76991d61eb4c5c165291733b494c32156c9434909108732c8b304ce99f21d9"
+√ Tx id: 8d76991d61eb4c5c165291733b494c32156c9434909108732c8b304ce99f21d9 confirmed
+√ Completed: getnewaddress
+New address generated: tpFdjDkwLRgSFXuZ91oWaHkV2eHoHR2byW
+√ Completed: utxostoaccount
+"52c14801c5469e3e1a5ae25d6343fb35c01a64700d1259b99739b2bf7edb66c9"
+√ Tx id: 52c14801c5469e3e1a5ae25d6343fb35c01a64700d1259b99739b2bf7edb66c9 confirmed
+√ Completed: getaddressinfo
+√ Completed: icx_makeoffer
+"f22fbc3130e7abf9c2cfdf77363b54f02d1458cc834eb21ec268e08bc90864ae"
+√ Tx id: f22fbc3130e7abf9c2cfdf77363b54f02d1458cc834eb21ec268e08bc90864ae confirmed
+√ Completed: icx_submitdfchtlc
+"b2ea442ce5efeb552b19d5fc8ed201a423ad045774c71aaeb41577dbb6bccdfa"
+√ Tx id: b2ea442ce5efeb552b19d5fc8ed201a423ad045774c71aaeb41577dbb6bccdfa confirmed
+√ Completed: spv_getaddresspubkey
+spvReceiverPubKey: 033bd0838f29138a36e4ba489af0cbca9b77c4afb410e504bde3ccf67112b44679
+spvSenderPubKey: 03d02411b064afaf5b908b17f72da679473b26438683316cbf2c94f969b192228c
+√ Completed: spv_syncstatus
+√ Completed: spv_createhtlc
+√ SPV tx submitted
+SPV HTLC info: {"address":"2N1y4qknNeWGd8A5qSARj8aTSxkfapLmQjE","redeemScript":"63a820b2fa8cca3f26ff7fa13910f451aba904dd545fb45c07fa55b9ad4673d63a88518821033bd0838f29138a36e4ba489af0cbca9b77c4afb410e504bde3ccf67112b44679675fb2752103d02411b064afaf5b908b17f72da679473b26438683316cbf2c94f969b192228c68ac"}
+√ Completed: spv_syncstatus
+√ SPV tx submitted
+√ Completed: spv_listhtlcoutputs
+SPV HTLC outputs: {
+  "result": [
+    {
+      "txid": "9ddcaa2d0be4dfec7e0ec91c2ae6e6308d0600cc7be8c7a674d472e6bd84d09b",
+      "vout": 0,
+      "amount": 0.00002,
+      "address": "2N1y4qknNeWGd8A5qSARj8aTSxkfapLmQjE",
+      "confirms": 0
+    }
+  ],
+  "error": null,
+  "id": "rpctest"
+}
+√ Completed: icx_submitexthtlc
+"8b17516e0df8c4e1046df74150e531df45f5d8c0c55983f84ec7934c882fe509"
+√ Tx id: 8b17516e0df8c4e1046df74150e531df45f5d8c0c55983f84ec7934c882fe509 confirmed
+√ Completed: icx_listhtlcs
+HTLC list: {
+  "WARNING": "ICX and Atomic Swap are experimental features. You might end up losing your funds. USE IT AT YOUR OWN RISK.",
+  "b2ea442ce5efeb552b19d5fc8ed201a423ad045774c71aaeb41577dbb6bccdfa": {
+    "type": "DFC",
+    "status": "OPEN",
+    "offerTx": "f22fbc3130e7abf9c2cfdf77363b54f02d1458cc834eb21ec268e08bc90864ae",
+    "amount": 10,
+    "amountInEXTAsset": 1,
+    "hash": "b2fa8cca3f26ff7fa13910f451aba904dd545fb45c07fa55b9ad4673d63a8851",
+    "timeout": 500,
+    "height": 429662,
+    "refundHeight": 430162
+  },
+  "8b17516e0df8c4e1046df74150e531df45f5d8c0c55983f84ec7934c882fe509": {
+    "type": "EXTERNAL",
+    "status": "OPEN",
+    "offerTx": "f22fbc3130e7abf9c2cfdf77363b54f02d1458cc834eb21ec268e08bc90864ae",
+    "amount": 1,
+    "amountInDFCAsset": 10,
+    "hash": "b2fa8cca3f26ff7fa13910f451aba904dd545fb45c07fa55b9ad4673d63a8851",
+    "htlcScriptAddress": "2N1y4qknNeWGd8A5qSARj8aTSxkfapLmQjE",
+    "ownerPubkey": "033bd0838f29138a36e4ba489af0cbca9b77c4afb410e504bde3ccf67112b44679",
+    "timeout": 15,
+    "height": 429664
+  }
+}
+√ Completed: spv_syncstatus
+√ Completed: spv_syncstatus
+√ SPV tx submitted
+√ Completed: spv_syncstatus
+√ Completed: spv_claimhtlc
+√ SPV tx submitted
+√ Completed: spv_gethtlcseed
+Seed retrieved: "829a2c735ce34675e79b930ab6169e199ec05e440f52165b879413b787803a15"
+√ Completed: icx_claimdfchtlc
+"8a05b1b4d544b47e7d4ac3c4129f1eac6123711997fff28f96f4db17da79eecf"
+√ Tx id: 8a05b1b4d544b47e7d4ac3c4129f1eac6123711997fff28f96f4db17da79eecf confirmed
+```
+
+
 ## New emission rate and foundation destruction
 ## Oracle
 ## Burn tracking

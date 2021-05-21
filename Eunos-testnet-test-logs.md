@@ -6,7 +6,7 @@ Logs for Eunos testnet testings.
 - [ ] New emission rate and foundation destruction
 - [X] Oracle
 - [x] Burn tracking
-- [ ] Lazy block reward calc and faster block sync, esp. on DEX rewards
+- [x] Lazy block reward calc and faster block sync, esp. on DEX rewards
 - [ ] Merkle root change
 - [ ] Chainsplit bug fix
 - [ ] Difficulty adjustment
@@ -189,6 +189,367 @@ Price should be: ((1*1(weight))+(5*2(weight)))/3 = 3.66666666
 }
 
 ## Lazy block reward calc and faster block sync
+### Lazy block reward calc
+```
+./src/defi-cli -testnet -rpcuser="test" -rpcpassword="test" getblockchaininfo
+{
+  "chain": "test",
+  "blocks": 431237,
+  "headers": 431237,
+  "bestblockhash": "349641c3615800761d5512b381a4c5ae232d4fe5e3be68277b8d700c29766825",
+  "difficulty": 4578500.520773039,
+  "mediantime": 1621564641,
+  "verificationprogress": 0.9999981758780364,
+  "initialblockdownload": false,
+  "chainwork": "0000000000000000000000000000000000000000000001677048b0a05cf257a8",
+  "size_on_disk": 220004641,
+  "pruned": false,
+  "softforks": {
+    "bip34": {
+      "type": "buried",
+      "active": true,
+      "height": 0
+    },
+    "bip66": {
+      "type": "buried",
+      "active": true,
+      "height": 0
+    },
+    "bip65": {
+      "type": "buried",
+      "active": true,
+      "height": 0
+    },
+    "csv": {
+      "type": "buried",
+      "active": true,
+      "height": 1
+    },
+    "segwit": {
+      "type": "buried",
+      "active": true,
+      "height": 0
+    },
+    "amk": {
+      "type": "buried",
+      "active": true,
+      "height": 150
+    },
+    "bayfront": {
+      "type": "buried",
+      "active": true,
+      "height": 3000
+    },
+    "clarkequay": {
+      "type": "buried",
+      "active": true,
+      "height": 155000
+    },
+    "dakota": {
+      "type": "buried",
+      "active": true,
+      "height": 220680
+    },
+    "dakotacrescent": {
+      "type": "buried",
+      "active": true,
+      "height": 287700
+    },
+    "eunos": {
+      "type": "buried",
+      "active": true,
+      "height": 426800
+    }
+  },
+  "warnings": ""
+}
+
+./src/defi-cli -testnet -rpcuser="test" -rpcpassword="test" getpoolpair 3
+{
+  "3": {
+    "symbol": "DFI-BTC",
+    "name": "Default Defi token-",
+    "status": true,
+    "idTokenA": "0",
+    "idTokenB": "1",
+    "reserveA": 1197135.33103208,
+    "reserveB": 623379.23787251,
+    "commission": 0.00200000,
+    "totalLiquidity": 105771.79012346,
+    "reserveA/reserveB": 1.92039653,
+    "reserveB/reserveA": 0.52072578,
+    "tradeEnabled": true,
+    "ownerAddress": "7Q2nZCcKnxiRiHSNQtLB27RA5efxm2cE7w",
+    "blockCommissionA": 0.00000000,
+    "blockCommissionB": 0.00000000,
+    "rewardPct": 0.85000000,
+    "customRewards": [
+      "10.00000000@1"
+    ],
+    "creationTx": "b2bb09ffe9f9b292f13d23bafa1225ef26d0b9906da7af194c5738b63839b235",
+    "creationHeight": 18145
+  }
+}
+
+
+./src/defi-cli -testnet -rpcuser="test" -rpcpassword="test" listpoolshares {} true true
+{
+  "3@7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS": {
+    "poolID": "3",
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "%": 0,
+    "amount": 833.90356556,
+    "totalLiquidity": 105771.79012346
+  },
+  "9@7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS": {
+    "poolID": "9",
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "%": 24,
+    "amount": 10.21070861,
+    "totalLiquidity": 41.68515776
+  }
+}
+
+
+/src/defi-cli -testnet -rpcuser="test" -rpcpassword="test" listaccounthistory 7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS
+[
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431248,
+    "blockHash": "e5cb3d2b5a5845f85a2ae7a0baaf248a058967d7c0d643f7bbba49799d015bb8",
+    "blockTime": 1621565178,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431248,
+    "blockHash": "e5cb3d2b5a5845f85a2ae7a0baaf248a058967d7c0d643f7bbba49799d015bb8",
+    "blockTime": 1621565178,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.07883988@BTC"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431247,
+    "blockHash": "a9f6510e7291c60a962b04a9531250b8a5513342dab87e11a5e1fdea7cf5ae33",
+    "blockTime": 1621565162,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431247,
+    "blockHash": "a9f6510e7291c60a962b04a9531250b8a5513342dab87e11a5e1fdea7cf5ae33",
+    "blockTime": 1621565162,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.07883988@BTC"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431246,
+    "blockHash": "7942673c62f1d1e57af408f7ab318d4afc2c1e130dd8640ccb317de0389df049",
+    "blockTime": 1621565146,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431246,
+    "blockHash": "7942673c62f1d1e57af408f7ab318d4afc2c1e130dd8640ccb317de0389df049",
+    "blockTime": 1621565146,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.07883988@BTC"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431245,
+    "blockHash": "a729a3d0817e71db8468fe3c1aeb582ba6f64d07e4e6fa3ffc10afbc0215bbc8",
+    "blockTime": 1621565093,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431245,
+    "blockHash": "a729a3d0817e71db8468fe3c1aeb582ba6f64d07e4e6fa3ffc10afbc0215bbc8",
+    "blockTime": 1621565093,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.07883988@BTC"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431244,
+    "blockHash": "9a9aa84bbe59a8a47fb203df2e7d07a0face93b9bd79090e6418721403b45d46",
+    "blockTime": 1621565004,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431244,
+    "blockHash": "9a9aa84bbe59a8a47fb203df2e7d07a0face93b9bd79090e6418721403b45d46",
+    "blockTime": 1621565004,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.07883988@BTC"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431243,
+    "blockHash": "448992c75661e8b4e226930c6ebaf28c1734c8a05569b540751767510e8d3e91",
+    "blockTime": 1621564975,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431243,
+    "blockHash": "448992c75661e8b4e226930c6ebaf28c1734c8a05569b540751767510e8d3e91",
+    "blockTime": 1621564975,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.07883988@BTC"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431242,
+    "blockHash": "f529c3f5934813561328fcf32fce047057896fb890e4e36d72361dfa23364b2b",
+    "blockTime": 1621564973,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431242,
+    "blockHash": "f529c3f5934813561328fcf32fce047057896fb890e4e36d72361dfa23364b2b",
+    "blockTime": 1621564973,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.07883988@BTC"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431241,
+    "blockHash": "61aaf68dad030f15099cea3ee1c1a619cfa65a5a323e57cb027b6df430178cf1",
+    "blockTime": 1621564946,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431241,
+    "blockHash": "61aaf68dad030f15099cea3ee1c1a619cfa65a5a323e57cb027b6df430178cf1",
+    "blockTime": 1621564946,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.07883988@BTC"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431240,
+    "blockHash": "8bcf931e52748e3b579af4b3e81f2ca59b6ab6ae76e56d2615ed170748561525",
+    "blockTime": 1621564873,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431240,
+    "blockHash": "8bcf931e52748e3b579af4b3e81f2ca59b6ab6ae76e56d2615ed170748561525",
+    "blockTime": 1621564873,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.07883988@BTC"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431239,
+    "blockHash": "7a6c3061f3dc09f9fad97a5bed492b22eaf2cdab4f36bba64677ab3f882c757c",
+    "blockTime": 1621564825,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431239,
+    "blockHash": "7a6c3061f3dc09f9fad97a5bed492b22eaf2cdab4f36bba64677ab3f882c757c",
+    "blockTime": 1621564825,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.07883988@BTC"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431238,
+    "blockHash": "727b6993709933515e29ba1440658ff61be449082a1f95de9559cc0af5e55eed",
+    "blockTime": 1621564745,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431238,
+    "blockHash": "727b6993709933515e29ba1440658ff61be449082a1f95de9559cc0af5e55eed",
+    "blockTime": 1621564745,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.07883988@BTC"
+  },
+  {
+    "owner": "7Jw72Q9yGJ1UWCXdQcUwkwSX48mkvdV2sS",
+    "blockHeight": 431237,
+    "blockHash": "349641c3615800761d5512b381a4c5ae232d4fe5e3be68277b8d700c29766825",
+    "blockTime": 1621564721,
+    "type": "Rewards",
+    "poolID": "3",
+    "amounts": "0.00023986@DFI"
+  }
+]
+
+
+./src/defi-cli -testnet -rpcuser="test" -rpcpassword="test" getgov LP_SPLITS
+{
+  "LP_SPLITS": {
+    "3": 0.85000000,
+    "4": 0.10000000,
+    "6": 0.05000000
+  }
+}
+
+./src/defi-cli -testnet -rpcuser="test" -rpcpassword="test" getgov LP_DAILY_DFI_REWARD
+{
+  "LP_DAILY_DFI_REWARD": 103.08268000
+}
+
+CustomReward = 10 @ 1
+MyPoolShare = my_liquidity / total_liquidity = 0.0078839883922419
+My Custom reward every block = MyPoolShare * CustomReward = 0.0078839883922419 * 10 @ 1 = 0.07883988 @ 1  // It is correct.
+
+Daily reward = LP_DAILY_DFI_REWARD * rewardPct / blocks_per_day * my_liquidity / total_liquidity
+
+blocksPerDay = 60 * 60 * 24 / pos.nTargetSpacing = 60 * 60 * 24 / 30 = 2880
+
+BlockReward = 103.08268000 * 0.85 / blocksPerDay * 0.0078839883922419 = 0.00023986  // It is correct
+
+Conclusion: Custom reward and block reward result are correct.
+
+```
 ## Merkle root change
 ## Chainsplit bug fix
 ## Difficulty adjustment

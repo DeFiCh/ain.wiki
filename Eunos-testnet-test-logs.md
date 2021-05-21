@@ -162,6 +162,13 @@ Price should be: ((1*1(weight))+(5*2(weight)))/3 = 3.66666666
 {"result":[{"token":"TESLA","currency":"EUR","ok":"no live oracles for specified request"},{"token":"TESLA","currency":"USD","price":3.66666666,"ok":true}],"error":null,"id":"rpctest"}
 ```
 
+```
+√ Completed: updateoracle
+√ Tx id: fc3f29d75b9e19e01f550e419651632193e5a90fc94c732c731ea7ec316255be confirmed
+√ Completed: removeoracle
+√ Tx id: d2836ce3b40375f7135c9514368421d5c58009439d150e6322e1ed504ef62236 confirmed
+```
+
 ## Burn tracking
 
 ./src/defi-cli getburninfo

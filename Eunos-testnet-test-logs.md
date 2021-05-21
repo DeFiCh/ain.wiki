@@ -552,4 +552,9 @@ Conclusion: Custom reward and block reward result are correct.
 ```
 ## Merkle root change
 ## Chainsplit bug fix
+
+Chain split was fixed pre-fork, the issue is demonstrated to be fixed in the test here. The error was due to incorrect coin-age being calculated for a competing blocks from the same MN but with a different hash, the first block spotted would wipe the coin-age, the fix is not to get the last block time for the current block, but the last one before that.
+
+https://github.com/DeFiCh/ain/pull/380/files#diff-683eb0ee6bb2a60de22eca637cb23c69f6b0efccd5d835e25d9a4a30f8bbf07d
+
 ## Difficulty adjustment

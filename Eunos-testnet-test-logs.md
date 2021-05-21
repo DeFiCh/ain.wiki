@@ -109,7 +109,7 @@ Seed retrieved: "829a2c735ce34675e79b930ab6169e199ec05e440f52165b879413b787803a1
 "8a05b1b4d544b47e7d4ac3c4129f1eac6123711997fff28f96f4db17da79eecf"
 √ Tx id: 8a05b1b4d544b47e7d4ac3c4129f1eac6123711997fff28f96f4db17da79eecf confirmed
 ```
-
+https://github.com/DeFiCh/ain/wiki/Interchain-Exchange-Tutorial
 
 ## New emission rate and foundation destruction
 

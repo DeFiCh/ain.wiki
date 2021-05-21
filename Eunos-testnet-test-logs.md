@@ -6,10 +6,11 @@ Logs for Eunos testnet testings.
 - [ ] New emission rate and foundation destruction
 - [ ] Oracle
 - [ ] Burn tracking
-- [ ] Lazy block reward calc and faster block sync
+- [ ] Lazy block reward calc and faster block sync, esp. on DEX rewards
 - [ ] Merkle root change
 - [ ] Chainsplit bug fix
 - [ ] Difficulty adjustment
+- [ ] Mainnet sync
 
 ## ICX and atomic swap
 

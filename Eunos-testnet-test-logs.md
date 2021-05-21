@@ -14,6 +14,122 @@ Logs for Eunos testnet testings.
 
 ## ICX and atomic swap
 
+@Mixa84
+
+```
+Maker node:
+    BTC
+    - address: tb1qjylylhy863jwpymkd0hxh7y7gc0y42j8w7v3kf
+    - pubkey: 03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843
+
+    DFC
+    - address: 75zwRPznMN6De5tDyKgetBETet2KmDZBKN
+
+Taker node:
+    BTC
+    - address: tb1q8md8lmk838yuade7ac4zuvzxd05nsgzc8w0ccm
+    - pubkey: 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5
+
+    DFC
+    - address: 7EwwohgHcKtzxR818A1D3aqh8sVnjvmguH
+
+
+Maker Node balance:
+    DFI: 110.00000141
+    BTC: 0.01101700
+
+Taker Node balance:
+    DFI: 0.99999434
+    BTC: 0.00096980
+
+Scenario 1 - DFI/BTC:
+    - Maker node create order: ./defi-cli -testnet icx_createorder '{"ownerAddress":"75zwRPznMN6De5tDyKgetBETet2KmDZBKN","tokenFrom":"DFI","chainTo":"BTC","amountFrom":"9","orderPrice":"0.0001","receivePubkey":"03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843"}'
+        327de66afa00a5b9f75beb058daa7f594f550d9a973b2cb20e2584092d3564dc
+        Balance - 10 = 101.00000141
+    - Taker node make offer: ./defi-cli -testnet icx_makeoffer '{"orderTx":"327de66afa00a5b9f75beb058daa7f594f550d9a973b2cb20e2584092d3564dc","amount":0.0009,"ownerAddress":"7EwwohgHcKtzxR818A1D3aqh8sVnjvmguH","expiry":200}'
+        cbda7b214fc46b87a4c60fdf96ff32149fd9c6ef354e91ef0c42454cd469afa0
+        Balance - 0.00000518 = 0.99998916
+    - Maker node generate seed and hash:
+        f75a61ad8f7a6e0ab701d5be1f5d4523a9b534571e4e92e0c4610c6a6784ccef
+        957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220
+    - Maker node submit DFC HTLC: ./defi-cli -testnet icx_submitdfchtlc '{"offerTx":"cbda7b214fc46b87a4c60fdf96ff32149fd9c6ef354e91ef0c42454cd469afa0","hash":"957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220","amount":9,"timeout":500}'
+        37d35b1760c17c3775aedd66ad6f16fd57082d8a8a28cb299e267b1b9e2af191
+        Balance - 9 - 0.00000518 (makerDeposit) = 100.99999623
+    - Taker node verify DFC HTLC:  ./defi-cli -testnet icx_listhtlcs '{"offerTx":"cbda7b214fc46b87a4c60fdf96ff32149fd9c6ef354e91ef0c42454cd469afa0"}'
+    - Taker node create BTC HTLC: ./defi-cli -testnet spv_createhtlc 03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 15 957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220
+        {
+        "address": "2N79hz6UZ1rH2J3eMpQomRbkMw71ZtvTD1n",
+        "redeemScript": "63a820957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220882103d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843675fb275210348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a568ac"
+        }
+    - Taker node fund BTC HTLC: ./defi-cli -testnet spv_sendtoaddress "2N79hz6UZ1rH2J3eMpQomRbkMw71ZtvTD1n" 0.0009
+        1adc8b32e16899425ba9ce98b50fa430af8afaf1de16ab1a8d072af0cdb56920 (BTC tx)
+    - Taker node submit EXT HTLC: ./defi-cli -testnet icx_submitexthtlc '{"offerTx":"cbda7b214fc46b87a4c60fdf96ff32149fd9c6ef354e91ef0c42454cd469afa0","hash":"957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220","amount":"0.0009","htlcScriptAddress":"2N79hz6UZ1rH2J3eMpQomRbkMw71ZtvTD1n","ownerPubkey":"0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5","timeout":15}'
+        b9b8a629d3c733e2ee21af4e448c95619b4f67e2863b56353a38aa33d59afb37
+    - Maker node recreates BTC HTLC: ./defi-cli -testnet spv_createhtlc  03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 15 957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220
+        {
+        "address": "2N79hz6UZ1rH2J3eMpQomRbkMw71ZtvTD1n",
+        "redeemScript": "63a820957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220882103d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843675fb275210348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a568ac"
+        }
+    - Maker node claim BTC HTLC: ./defi-cli -testnet spv_claimhtlc "2N79hz6UZ1rH2J3eMpQomRbkMw71ZtvTD1n" "tb1qjylylhy863jwpymkd0hxh7y7gc0y42j8w7v3kf" "f75a61ad8f7a6e0ab701d5be1f5d4523a9b534571e4e92e0c4610c6a6784ccef"
+        6d1fad6ff38f77bb2fa2bc41882cdb9be6b299318ad0896cd911f26353533aff (BTC txid)
+        BTC Balance + 0.00086990 = 0.01188690
+        DFI Balance + 0.00000518 + 0.00000518 * 0.25 = 101.00000270
+    - Taker node get seed from claim BTC HTLC: ./defi-cli -testnet spv_gethtlcseed "2N79hz6UZ1rH2J3eMpQomRbkMw71ZtvTD1n"
+        f75a61ad8f7a6e0ab701d5be1f5d4523a9b534571e4e92e0c4610c6a6784ccef
+    - Taker node claims DFC HTLC: ./defi-cli -testnet icx_claimdfchtlc '{"dfchtlcTx":"37d35b1760c17c3775aedd66ad6f16fd57082d8a8a28cb299e267b1b9e2af191","seed":"f75a61ad8f7a6e0ab701d5be1f5d4523a9b534571e4e92e0c4610c6a6784ccef"}'
+        e4da71e5dc326068c97c6f623db9895368b1295d788e28ad9bfda85f91b3719a
+        Balance + 9 = 9.99998916
+
+
+Maker Node balance:
+    DFI: 100
+    BTC: 0.01202931
+
+Taker Node balance:
+    DFI: 11
+    BTC: 0.0
+
+Scenario 2 - BTC/DFI:
+
+    - MN node create order: ./defi-cli -testnet icx_createorder '{"ownerAddress":"75zwRPznMN6De5tDyKgetBETet2KmDZBKN","chainFrom":"BTC","tokenTo":"DFI","amountFrom":"0.001","orderPrice":"10000"}'
+        6a57f2ef99431964bcaaec8c957c14cb161e3a44f9840dbb9c490b23a82e44ff
+    - Local node make offer: ./defi-cli -testnet icx_makeoffer '{"orderTx":"6a57f2ef99431964bcaaec8c957c14cb161e3a44f9840dbb9c490b23a82e44ff","amount":10,"ownerAddress":"7EwwohgHcKtzxR818A1D3aqh8sVnjvmguH","receivePubkey":"0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5","expiry":200}'
+        0107a8d8868486d4aa2c2c1ba20d4bea0c5fc8521ea8cf65224e111ce8890ff6
+        Balance - 0.00000566 (takerFee) = 10.99999434
+    - MN node BTC create htlc: ./defi-cli -testnet spv_createhtlc 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 40
+        {
+        "address": "2NFB3d4bhs6ZruMCDzmZ3ucN9hoxRp4QckQ",
+        "redeemScript": "63a820f963d8e271fbfbf849fbb63736697de5112849f1edb6c09a87e865548cd8444888210348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5670128b2752103d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc84368ac",
+        "seed": "39ff9fafe5c2f27fd438a7e665de677221a7e515c8b3a3140b80ce53e4b45ee2",
+        "seedhash": "f963d8e271fbfbf849fbb63736697de5112849f1edb6c09a87e865548cd84448"
+        }
+    - MN node fund BTC HTLC: ./defi-cli -testnet spv_sendtoaddress "2NFB3d4bhs6ZruMCDzmZ3ucN9hoxRp4QckQ" 0.001
+        da299d7f25c2a450cc9b3759d1903572fd9331e38ea0b566d32bc7adb7d1e205 (BTC txid)
+    - MN node submit EXT HTLC: /defi-cli -testnet icx_submitexthtlc '{"offerTx":"0107a8d8868486d4aa2c2c1ba20d4bea0c5fc8521ea8cf65224e111ce8890ff6","hash":"f963d8e271fbfbf849fbb63736697de5112849f1edb6c09a87e865548cd84448","amount":0.001,"htlcScriptAddress":"2NFB3d4bhs6ZruMCDzmZ3ucN9hoxRp4QckQ","ownerPubkey":"03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843","timeout":40}'
+        3299b1cb44d66548e53bc974c16b18b070559001f0fa2cca7673e3e3f23f9a7c
+        Balance - 10 - 0.00000566 (makerDeposit) = 0.99999434
+    - Local node verify EXT HTLC:  ./defi-cli -testnet icx_listhtlcs '{"offerTx":"0107a8d8868486d4aa2c2c1ba20d4bea0c5fc8521ea8cf65224e111ce8890ff6"}'
+    - Local node submit DFC HTLC: ./defi-cli -testnet icx_submitdfchtlc '{"offerTx":"0107a8d8868486d4aa2c2c1ba20d4bea0c5fc8521ea8cf65224e111ce8890ff6","amount":10,"hash":"f963d8e271fbfbf849fbb63736697de5112849f1edb6c09a87e865548cd84448"}'
+        1f1cceabedd221041735bad877af6eea118ad8800a1ff4212367aa9f1e964bb1
+        Balance - 10 = 0.99999434
+    - MN node verify DFC HTLC:  ./defi-cli -testnet icx_listhtlcs '{"offerTx":"0107a8d8868486d4aa2c2c1ba20d4bea0c5fc8521ea8cf65224e111ce8890ff6"}'
+    - MN node claim DFC HTLC: /defi-cli -testnet icx_claimdfchtlc '{"dfchtlcTx":"1f1cceabedd221041735bad877af6eea118ad8800a1ff4212367aa9f1e964bb1", "seed":"39ff9fafe5c2f27fd438a7e665de677221a7e515c8b3a3140b80ce53e4b45ee2"}'
+        4aaafac5edac8f903fdab9c3386c6859cba93dc030064e52ec976d1c41243b04
+        Balance +10 + 0.00000566 * 0.25 (makerIncentive = takerFee * 0.25) = 110.00000141
+    - Local node recreates BTC HTLC: ./defi-cli -testnet spv_createhtlc 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 40 f963d8e271fbfbf849fbb63736697de5112849f1edb6c09a87e865548cd84448
+        {
+        "address": "2NFB3d4bhs6ZruMCDzmZ3ucN9hoxRp4QckQ",
+        "redeemScript": "63a820f963d8e271fbfbf849fbb63736697de5112849f1edb6c09a87e865548cd8444888210348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5670128b2752103d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc84368ac",
+    - Local node get seed from claim DFC HTLC: ./defi-cli -testnet icx_listhtlcs '{"offerTx":"0107a8d8868486d4aa2c2c1ba20d4bea0c5fc8521ea8cf65224e111ce8890ff6"}'
+        39ff9fafe5c2f27fd438a7e665de677221a7e515c8b3a3140b80ce53e4b45ee2
+    - Local node claim BTC htlc: ./defi-cli -testnet spv_claimhtlc "2NFB3d4bhs6ZruMCDzmZ3ucN9hoxRp4QckQ" "tb1q8md8lmk838yuade7ac4zuvzxd05nsgzc8w0ccm" "39ff9fafe5c2f27fd438a7e665de677221a7e515c8b3a3140b80ce53e4b45ee2"
+        {
+        "txid": "da084b0ac5a1e527bdf570557037bbb757383d72edcf5818ae6afdd474fe91ee",
+        "sendmessage": "Success"
+        }
+        BTC Balance +0.00096980
+```
+
 @monstrobishi
 
 ```

@@ -163,6 +163,24 @@ Price should be: ((1*1(weight))+(5*2(weight)))/3 = 3.66666666
 ```
 
 ## Burn tracking
+
+./src/defi-cli getburninfo
+{
+  "address": "7DefichainBurnAddressXXXXXXXdMUE5n",
+  "amount": 10.00000000,
+  "tokens": [
+    "100.00000000@DDD#179"
+  ],
+  "feeburn": 8050.00000000
+}
+
+./src/defi-cli listcommunitybalances
+{
+  "AnchorReward": 8392.60537600,
+  "IncentiveFunding": 3433505.56262100,
+  "Burnt": 429501.90475200
+}
+
 ## Lazy block reward calc and faster block sync
 ## Merkle root change
 ## Chainsplit bug fix

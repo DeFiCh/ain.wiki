@@ -179,8 +179,29 @@ Price should be: ((1*1(weight))+(5*2(weight)))/3 = 3.66666666
 
 ```
 √ Completed: updateoracle
+
+oracleId: 'd1248472d78681257637f6cafb6eab9b89f4a64eb8c425208b52258994351d06',
+  weightage: 5,
+  pricefeeds: [
+    {
+      token: 'TESLA',
+      currency: 'EUR'
+    },
+    {
+      token: 'TESLA',
+      currency: 'JPY'
+    },
+    {
+      token: 'TESLA',
+      currency: 'USD'
+    }
+  ]
+
 √ Tx id: fc3f29d75b9e19e01f550e419651632193e5a90fc94c732c731ea7ec316255be confirmed
 √ Completed: removeoracle
+
+oracleId: 'd1248472d78681257637f6cafb6eab9b89f4a64eb8c425208b52258994351d06'
+
 √ Tx id: d2836ce3b40375f7135c9514368421d5c58009439d150e6322e1ed504ef62236 confirmed
 ```
 

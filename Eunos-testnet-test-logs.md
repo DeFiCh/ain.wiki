@@ -112,7 +112,7 @@ Seed retrieved: "829a2c735ce34675e79b930ab6169e199ec05e440f52165b879413b787803a1
 @monstrobishi
 
 ```
-√ Completed: appointoracle
+√ Completed: appointoracle (weight 1)
 √ Tx id: fbe2466b51bf1128f839ee662ea6aae3547bde9c8d2dda103946e8c91f65da2f confirmed
 √ Completed: setoracledata
 √ Tx id: fa771c7bdfe8b728b7e5c4f7c3ee2fe577f187f75d690909cbfb314a1de2f193 confirmed
@@ -142,9 +142,9 @@ defi-cli listprices
   }
 ]
 
-√ Completed: appointoracle
+√ Completed: appointoracle (weight 1)
 √ Tx id: d1248472d78681257637f6cafb6eab9b89f4a64eb8c425208b52258994351d06 confirmed
-√ Completed: appointoracle
+√ Completed: appointoracle (weight 2)
 √ Tx id: 96e02d6b4c3fbd7e5e98a56406689ae90e1eaf747031d6331126527ce9da91dc confirmed
 √ Completed: setoracledata ({"currency":"USD", "tokenAmount":"1@TESLA"})
 √ Tx id: f43960948fbb3b3e20d8f2b8356d4977a85f85d269f96b2e947ced71503eef87 confirmed

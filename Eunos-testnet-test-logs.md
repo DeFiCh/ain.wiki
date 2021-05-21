@@ -7,7 +7,7 @@ Logs for Eunos testnet testings.
 - [X] Oracle
 - [x] Burn tracking
 - [x] Lazy block reward calc and faster block sync, esp. on DEX rewards
-- [ ] Merkle root change
+- [x] Merkle root change
 - [x] Chainsplit bug fix
 - [x] Difficulty adjustment
 - [ ] Mainnet sync
@@ -719,3 +719,13 @@ https://github.com/DeFiCh/ain/pull/380/files#diff-683eb0ee6bb2a60de22eca637cb23c
 428816 diff 1a040a34 - Change after 1,008 blocks
 
 Time difference between block 426,800 and 431,517 (4,717 blocks) is 25.12 seconds per block.
+
+## Merkle root fix
+
+Masternode record
+key: 587236B5D3A80AF92BCA4F5C1EDEBA7E06180AD58929EFFB84A0C4D7838C9D2F31FFF97113, value: 0000000000000000
+
+Regularnode record
+key: 587236B5D3A80AF92BCA4F5C1EDEBA7E06180AD58929EFFB84A0C4D7838C9D2F31FFF97113, value: 077BA66000000000
+
+Calculating merkle root by masternode was missing block time, since in testnet time is mocked we does not encounter the issue.

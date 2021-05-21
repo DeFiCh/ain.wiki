@@ -114,6 +114,9 @@ Anchor: 0.81008000 Actual: 0.08100800
 Incentive: 103.08268000 Actual: 103.08268000
 Burnt: 146.98901600 Actual: 146.98901600
 
+Foundation destruction test can be found here:
+https://github.com/DeFiCh/ain/pull/354/commits/4fa84b22cb94b202df11b49b1ccfedbafb80e101#diff-7027dfec6ecc4a372c487a7f19dac0785f134e08566e0e1d786d223d4d3257e2R27
+
 ## Oracle
 
 @monstrobishi

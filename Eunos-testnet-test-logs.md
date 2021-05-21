@@ -9,7 +9,7 @@ Logs for Eunos testnet testings.
 - [x] Lazy block reward calc and faster block sync, esp. on DEX rewards
 - [ ] Merkle root change
 - [x] Chainsplit bug fix
-- [ ] Difficulty adjustment
+- [x] Difficulty adjustment
 - [ ] Mainnet sync
 
 ## ICX and atomic swap
@@ -568,3 +568,12 @@ Chain split was fixed pre-fork, the issue is demonstrated to be fixed in the tes
 https://github.com/DeFiCh/ain/pull/380/files#diff-683eb0ee6bb2a60de22eca637cb23c69f6b0efccd5d835e25d9a4a30f8bbf07d
 
 ## Difficulty adjustment
+
+426799 diff 1a2ad380 
+426800 diff 1a0ab4e0 - Hard fork
+427807 diff 1a0ab4e0 - End of first range
+427808 diff 1a0a1245 - Change after 1,008 blocks
+428815 diff 1a0a1245 - End of second range
+428816 diff 1a040a34 - Change after 1,008 blocks
+
+Time difference between block 426,800 and 431,517 (4,717 blocks) is 25.12 seconds per block.

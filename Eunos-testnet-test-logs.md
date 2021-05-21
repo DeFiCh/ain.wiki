@@ -3,7 +3,7 @@ Logs for Eunos testnet testings.
 ### Test status
 
 - [X] ICX & Atomic swap
-- [ ] New emission rate and foundation destruction
+- [/] New emission rate and foundation destruction
 - [X] Oracle
 - [x] Burn tracking
 - [x] Lazy block reward calc and faster block sync, esp. on DEX rewards
@@ -107,6 +107,13 @@ Seed retrieved: "829a2c735ce34675e79b930ab6169e199ec05e440f52165b879413b787803a1
 
 
 ## New emission rate and foundation destruction
+
+Masternode expected: 134.99983200 Actual: 134.99983200     
+Community expected: Actual: 19.88746400
+Anchor: 0.81008000 Actual: 0.08100800
+Incentive: 103.08268000 Actual: 103.08268000
+Burnt: 146.98901600 Actual: 146.98901600
+
 ## Oracle
 
 @monstrobishi

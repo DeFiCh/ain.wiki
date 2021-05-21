@@ -8,7 +8,7 @@ Logs for Eunos testnet testings.
 - [x] Burn tracking
 - [x] Lazy block reward calc and faster block sync, esp. on DEX rewards
 - [ ] Merkle root change
-- [ ] Chainsplit bug fix
+- [x] Chainsplit bug fix
 - [ ] Difficulty adjustment
 - [ ] Mainnet sync
 

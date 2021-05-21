@@ -3,7 +3,7 @@ Logs for Eunos testnet testings.
 ### Test status
 
 - [X] ICX & Atomic swap
-- [ ] New emission rate and foundation destruction
+- [x] New emission rate and foundation destruction
 - [X] Oracle
 - [x] Burn tracking
 - [x] Lazy block reward calc and faster block sync, esp. on DEX rewards

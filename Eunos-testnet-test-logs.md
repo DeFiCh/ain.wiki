@@ -18,32 +18,34 @@ Logs for Eunos testnet testings.
 
 ```
 Seed/Hash generated: 829a2c735ce34675e79b930ab6169e199ec05e440f52165b879413b787803a15/b2fa8cca3f26ff7fa13910f451aba904dd545fb45c07fa55b9ad4673d63a8851
-√ Completed: utxostoaccount
+√ Completed: utxostoaccount, 'utxostoaccount', [{ [ownerAddress]: '100@0' }]
 "c317ef924073cde0baf4d11b8f0feccf5792db1edf32e39c09a9b85765946db7"
 √ Tx id: c317ef924073cde0baf4d11b8f0feccf5792db1edf32e39c09a9b85765946db7 confirmed
 √ Completed: spv_getnewaddress
 New SPV address generated: tb1qu3lshmncuyasyvre2u9zljw5yvl834kl6q0nhp
 √ Completed: spv_getaddresspubkey
-√ Completed: icx_createorder
+√ Completed: icx_createorder, 'icx_createorder',  [{"tokenFrom": 0, "chainTo":"BTC","ownerAddress": ownerAddress,"amountFrom":30,"orderPrice":0.1,"expiry":1000, "receivePubkey": spvReceiverPubKey}]
 "8d76991d61eb4c5c165291733b494c32156c9434909108732c8b304ce99f21d9"
 √ Tx id: 8d76991d61eb4c5c165291733b494c32156c9434909108732c8b304ce99f21d9 confirmed
 √ Completed: getnewaddress
 New address generated: tpFdjDkwLRgSFXuZ91oWaHkV2eHoHR2byW
-√ Completed: utxostoaccount
+√ Completed: utxostoaccount, 'utxostoaccount', [{ [newAddress]: '100@0' }]
 "52c14801c5469e3e1a5ae25d6343fb35c01a64700d1259b99739b2bf7edb66c9"
 √ Tx id: 52c14801c5469e3e1a5ae25d6343fb35c01a64700d1259b99739b2bf7edb66c9 confirmed
 √ Completed: getaddressinfo
-√ Completed: icx_makeoffer
+√ Completed: icx_makeoffer, 'icx_makeoffer',  [{"orderTx": orderTxId,"amount": 1,
+        "receiveAddress": newAddress, "ownerAddress": newAddress}]
 "f22fbc3130e7abf9c2cfdf77363b54f02d1458cc834eb21ec268e08bc90864ae"
 √ Tx id: f22fbc3130e7abf9c2cfdf77363b54f02d1458cc834eb21ec268e08bc90864ae confirmed
-√ Completed: icx_submitdfchtlc
+√ Completed: icx_submitdfchtlc, 'icx_submitdfchtlc',  [{"offerTx": offerTxId, "amount": 10, 
+        "hash": hash, "receiveAddress": newAddress, "receivePubkey": newAddressPubKey, "timeout": dfcHtlcTimeout}]
 "b2ea442ce5efeb552b19d5fc8ed201a423ad045774c71aaeb41577dbb6bccdfa"
 √ Tx id: b2ea442ce5efeb552b19d5fc8ed201a423ad045774c71aaeb41577dbb6bccdfa confirmed
 √ Completed: spv_getaddresspubkey
 spvReceiverPubKey: 033bd0838f29138a36e4ba489af0cbca9b77c4afb410e504bde3ccf67112b44679
 spvSenderPubKey: 03d02411b064afaf5b908b17f72da679473b26438683316cbf2c94f969b192228c
 √ Completed: spv_syncstatus
-√ Completed: spv_createhtlc
+√ Completed: spv_createhtlc, 'spv_createhtlc', [spvReceiverPubKey, spvSenderPubKey, `${extHtlcTimeout}`, hash]
 √ SPV tx submitted
 SPV HTLC info: {"address":"2N1y4qknNeWGd8A5qSARj8aTSxkfapLmQjE","redeemScript":"63a820b2fa8cca3f26ff7fa13910f451aba904dd545fb45c07fa55b9ad4673d63a88518821033bd0838f29138a36e4ba489af0cbca9b77c4afb410e504bde3ccf67112b44679675fb2752103d02411b064afaf5b908b17f72da679473b26438683316cbf2c94f969b192228c68ac"}
 √ Completed: spv_syncstatus
@@ -62,7 +64,9 @@ SPV HTLC outputs: {
   "error": null,
   "id": "rpctest"
 }
-√ Completed: icx_submitexthtlc
+√ Completed: icx_submitexthtlc, 'icx_submitexthtlc', [{"offerTx": offerTxId, "amount": 1, 
+        "htlcScriptAddress": spvHtlcInfo.address, "hash": hash, "ownerPubkey": spvReceiverPubKey, 
+        "timeout": extHtlcTimeout}]
 "8b17516e0df8c4e1046df74150e531df45f5d8c0c55983f84ec7934c882fe509"
 √ Tx id: 8b17516e0df8c4e1046df74150e531df45f5d8c0c55983f84ec7934c882fe509 confirmed
 √ Completed: icx_listhtlcs
@@ -96,11 +100,12 @@ HTLC list: {
 √ Completed: spv_syncstatus
 √ SPV tx submitted
 √ Completed: spv_syncstatus
-√ Completed: spv_claimhtlc
+√ Completed: spv_claimhtlc, 'spv_claimhtlc',  [spvHtlcInfo.address, newAddressSpv, seed, 2000]
 √ SPV tx submitted
 √ Completed: spv_gethtlcseed
 Seed retrieved: "829a2c735ce34675e79b930ab6169e199ec05e440f52165b879413b787803a15"
-√ Completed: icx_claimdfchtlc
+√ Completed: icx_claimdfchtlc, 'icx_claimdfchtlc',  
+        [{"dfchtlcTx": htlcTxId, "amount": 0.1, "seed": retrievedSeed}]
 "8a05b1b4d544b47e7d4ac3c4129f1eac6123711997fff28f96f4db17da79eecf"
 √ Tx id: 8a05b1b4d544b47e7d4ac3c4129f1eac6123711997fff28f96f4db17da79eecf confirmed
 ```
@@ -122,14 +127,14 @@ https://github.com/DeFiCh/ain/pull/354/commits/4fa84b22cb94b202df11b49b1ccfedbaf
 @monstrobishi
 
 ```
-√ Completed: appointoracle (weight 1)
+√ Completed: appointoracle, 'appointoracle',  [ownerAddress, oracleSetupData, 1]
 √ Tx id: fbe2466b51bf1128f839ee662ea6aae3547bde9c8d2dda103946e8c91f65da2f confirmed
-√ Completed: setoracledata
+√ Completed: setoracledata, [oracleTxId, (new Date().getTime() / 1000), [{"currency":"USD", "tokenAmount":'0.5@TESLA'}]
 √ Tx id: fa771c7bdfe8b728b7e5c4f7c3ee2fe577f187f75d690909cbfb314a1de2f193 confirmed
 √ Completed: getoracledata
 Oracle data: {"weightage":1,"oracleid":"fbe2466b51bf1128f839ee662ea6aae3547bde9c8d2dda103946e8c91f65da2f","address":"76a914ad1eaafdd6edcf2260f28cb31e24117c240681ca88ac","priceFeeds":[{"token":"TESLA","currency":"EUR"},{"token":"TESLA","currency":"USD"}],"tokenPrices":[{"token":"TESLA","currency":"USD","amount":0.5,"timestamp":1621520613682}]}
 TESLA Price (Should see 0.5): 0.5
-√ Completed: setoracledata
+√ Completed: setoracledata, 'setoracledata',  [oracleTxId, ~~(new Date().getTime()), [{"currency":"USD", "tokenAmount":'1.0@TESLA'}]]
 √ Tx id: 3832e155938ca1afd3330d1640911f47161c6b0551320a41b2fd3911424089e9 confirmed
 √ Completed: getoracledata
 Oracle data: {"weightage":1,"oracleid":"fbe2466b51bf1128f839ee662ea6aae3547bde9c8d2dda103946e8c91f65da2f","address":"76a914ad1eaafdd6edcf2260f28cb31e24117c240681ca88ac","priceFeeds":[{"token":"TESLA","currency":"EUR"},{"token":"TESLA","currency":"USD"}],"tokenPrices":[{"token":"TESLA","currency":"USD","amount":1,"timestamp":1621520715217}]}

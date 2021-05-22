@@ -10,7 +10,7 @@ Logs for Eunos testnet testings.
 - [x] Merkle root change
 - [x] Chainsplit bug fix
 - [x] Difficulty adjustment
-- [ ] Mainnet sync
+- [X] Mainnet sync
 
 ## ICX and atomic swap
 
@@ -729,3 +729,7 @@ Regularnode record
 key: 587236B5D3A80AF92BCA4F5C1EDEBA7E06180AD58929EFFB84A0C4D7838C9D2F31FFF97113, value: 077BA66000000000
 
 Calculating merkle root by masternode was missing block time, since in testnet time is mocked we does not encounter the issue.
+
+## Mainnet sync
+
+Passes. Synced to the latest block. Datadir size is 40GB on an empty wallet. Post-hardfork should be more storage efficient. 

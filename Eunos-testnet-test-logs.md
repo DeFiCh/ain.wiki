@@ -323,9 +323,9 @@ oracleId: 'd1248472d78681257637f6cafb6eab9b89f4a64eb8c425208b52258994351d06'
 
 
 ```
-   'setoracledata',  [oracleTxId, (new Date().getTime() / 1000 - 2), [{"currency":"USD", "tokenAmount":`${3.0}@TESLA`}]]
-   'setoracledata',  [oracleTxId, (new Date().getTime() / 1000 - 1), [{"currency":"USD", "tokenAmount":`${6.0}@TESLA`}]]
-  'setoracledata',  [oracleTxId, (new Date().getTime() / 1000), [{"currency":"USD", "tokenAmount":`${9.0}@TESLA`}]]
+'setoracledata',  [oracleTxId, (new Date().getTime() / 1000 - 2), [{"currency":"USD", "tokenAmount":`${3.0}@TESLA`}]]
+'setoracledata',  [oracleTxId, (new Date().getTime() / 1000 - 1), [{"currency":"USD", "tokenAmount":`${6.0}@TESLA`}]]
+'setoracledata',  [oracleTxId, (new Date().getTime() / 1000), [{"currency":"USD", "tokenAmount":`${9.0}@TESLA`}]]
 
 √ Completed: listlatestrawprices
 List raw prices: [

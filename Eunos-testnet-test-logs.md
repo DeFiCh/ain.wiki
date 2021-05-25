@@ -321,6 +321,86 @@ oracleId: 'd1248472d78681257637f6cafb6eab9b89f4a64eb8c425208b52258994351d06'
 √ Tx id: d2836ce3b40375f7135c9514368421d5c58009439d150e6322e1ed504ef62236 confirmed
 ```
 
+
+```
+   'setoracledata',  [oracleTxId, (new Date().getTime() / 1000 - 2), [{"currency":"USD", "tokenAmount":`${3.0}@TESLA`}]]
+   'setoracledata',  [oracleTxId, (new Date().getTime() / 1000 - 1), [{"currency":"USD", "tokenAmount":`${6.0}@TESLA`}]]
+  'setoracledata',  [oracleTxId, (new Date().getTime() / 1000), [{"currency":"USD", "tokenAmount":`${9.0}@TESLA`}]]
+
+√ Completed: listlatestrawprices
+List raw prices: [
+    {
+        "priceFeeds": {
+            "token": "TESLA",
+            "currency": "USD"
+        },
+        "oracleid": "cc39e5c6132fa73b3e025a74f10918c04894d9770c229508bfaa4b1d9065ea35",
+        "weightage": 1,
+        "timestamp": 1621943594,
+        "rawprice": 9,
+        "state": "live"
+    }
+]
+√ Completed: listprices
+List prices: [
+    {
+        "token": "BTC",
+        "currency": "EUR",
+        "ok": "no live oracles for specified request"
+    },
+    {
+        "token": "BTC",
+        "currency": "USD",
+        "ok": "no live oracles for specified request"
+    },
+    {
+        "token": "ETH",
+        "currency": "EUR",
+        "ok": "no live oracles for specified request"
+    },
+    {
+        "token": "ETH",
+        "currency": "USD",
+        "ok": "no live oracles for specified request"
+    },
+    {
+        "token": "TESLA",
+        "currency": "EUR",
+        "ok": "no live oracles for specified request"
+    },
+    {
+        "token": "TESLA",
+        "currency": "USD",
+        "price": 9,
+        "ok": true
+    }
+]
+√ Completed: getoracledata
+Oracle data: {
+    "weightage": 1,
+    "oracleid": "cc39e5c6132fa73b3e025a74f10918c04894d9770c229508bfaa4b1d9065ea35",
+    "address": "76a914c52fcb3c6dd28e530e5d162fee41f235bf7709cd88ac",
+    "priceFeeds": [
+        {
+            "token": "TESLA",
+            "currency": "EUR"
+        },
+        {
+            "token": "TESLA",
+            "currency": "USD"
+        }
+    ],
+    "tokenPrices": [
+        {
+            "token": "TESLA",
+            "currency": "USD",
+            "amount": 9,
+            "timestamp": 1621943594
+        }
+    ]
+}
+```
+
 ## Burn tracking
 
 ./src/defi-cli getburninfo

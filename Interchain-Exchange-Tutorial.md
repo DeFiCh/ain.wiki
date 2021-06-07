@@ -24,9 +24,12 @@ Create order for selling 100 DFI for BTC on price of 1DFI = 0.0001 BTC (1 BTC = 
 ```
 
 ### Make an offer for order (taker)
+Check open orders
+```
+./defi-cli icx_listorders
+```
 
 Make offer for 100 DFI with 0.01 BTC to order `327de66afa00a5b9f75beb058daa7f594f550d9a973b2cb20e2584092d3564dc`
-
 ```
 ./defi-cli icx_makeoffer '{"orderTx":"327de66afa00a5b9f75beb058daa7f594f550d9a973b2cb20e2584092d3564dc","amount":0.01,"ownerAddress":"7EwwohgHcKtzxR818A1D3aqh8sVnjvmguH","expiry":200}'
 
@@ -39,7 +42,6 @@ cbda7b214fc46b87a4c60fdf96ff32149fd9c6ef354e91ef0c42454cd469afa0
 ```
 
 ### Create DFI HTLC for offer (maker)
-
 Firstly, the DeFiChain HTLC creator will need to generate a seed/hash pair, here is some Javascript code to generate a seed/hash pair:
 ```
 import { createHash } from "https://deno.land/std@0.74.0/hash/mod.ts";
@@ -56,7 +58,6 @@ export const createSeedHashPair = () => {
 ```
 
 Put 100 DFI in HTLC for offer `cbda7b214fc46b87a4c60fdf96ff32149fd9c6ef354e91ef0c42454cd469afa0`
-
 ```
 ./defi-cli icx_submitdfchtlc '{"offerTx":"cbda7b214fc46b87a4c60fdf96ff32149fd9c6ef354e91ef0c42454cd469afa0","hash":"957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220","amount":100,"timeout":500}'
 
@@ -64,7 +65,6 @@ Put 100 DFI in HTLC for offer `cbda7b214fc46b87a4c60fdf96ff32149fd9c6ef354e91ef0
 ```
 
 ### Verify that DFI HTLC exists and amount and timeout is correct (taker)
-
 ```
 ./defi-cli icx_listhtlcs '{"offerTx":"cbda7b214fc46b87a4c60fdf96ff32149fd9c6ef354e91ef0c42454cd469afa0"}'
 ```
@@ -81,7 +81,6 @@ Create BTC HTLC with hash from DFC HTLC, `03d1c45cac0ff3d82d36dea71f96c0bf5db9de
 ```
 
 Fund the HTLC address with 0.01 BTC
-
 ```
 ./defi-cli spv_sendtoaddress "2N79hz6UZ1rH2J3eMpQomRbkMw71ZtvTD1n" 0.01
 
@@ -90,7 +89,6 @@ Fund the HTLC address with 0.01 BTC
 
 ### Submit the BTC HTLC to Defichain (taker)
 Submit data about the BTC HTLC to Defichain so that maker can see and verify the BTC HTLC
-
 ```
 ./defi-cli icx_submitexthtlc '{"offerTx":"cbda7b214fc46b87a4c60fdf96ff32149fd9c6ef354e91ef0c42454cd469afa0","hash":"957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220","amount":"0.01","htlcScriptAddress":"2N79hz6UZ1rH2J3eMpQomRbkMw71ZtvTD1n","ownerPubkey":"0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5","timeout":15}'
         
@@ -170,6 +168,11 @@ Create order for selling 0.01 BTC on price of 1DFI = 0.0001 BTC (1 BTC = 10000 D
 ```
 
 ### Make an offer on order (taker)
+Check open orders
+```
+./defi-cli icx_listorders
+```
+
 Make offer for 10 DFI with 0.001 BTC to order `6a57f2ef99431964bcaaec8c957c14cb161e3a44f9840dbb9c490b23a82e44ff` 
 ```
 ./defi-cli icx_makeoffer '{"orderTx":"6a57f2ef99431964bcaaec8c957c14cb161e3a44f9840dbb9c490b23a82e44ff","amount":10,"ownerAddress":"7EwwohgHcKtzxR818A1D3aqh8sVnjvmguH","receivePubkey":"0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5","expiry":200}'

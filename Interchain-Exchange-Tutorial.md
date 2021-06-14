@@ -18,7 +18,7 @@ This tutorial will teach you how to use the Interchain Exchange through the comm
 
 Create order for selling 100 DFI for BTC on price of 1DFI = 0.0001 BTC (1 BTC = 10000 DFI)
 ```
-./defi-cli icx_createorder '{"ownerAddress":"75zwRPznMN6De5tDyKgetBETet2KmDZBKN","tokenFrom":"DFI","chainTo":"BTC","amountFrom":"100","orderPrice":"0.0001","receivePubkey":"03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843"}'
+./defi-cli icx_createorder '{"ownerAddress":"75zwRPznMN6De5tDyKgetBETet2KmDZBKN","tokenFrom":"DFI","chainTo":"BTC","amountFrom":"100","orderPrice":"0.0001","receivePubkey":"0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5"}'
 
 327de66afa00a5b9f75beb058daa7f594f550d9a973b2cb20e2584092d3564dc
 ```

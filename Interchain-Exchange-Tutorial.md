@@ -72,7 +72,7 @@ Put 100 DFI in HTLC for offer `cbda7b214fc46b87a4c60fdf96ff32149fd9c6ef354e91ef0
 ### Create BTC HTLC (taker)
 Create BTC HTLC with hash from DFC HTLC, `03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843` is taker pubkey (owner of BTC), `0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5` is maker pubkey (claiming pubkey)
 ```
-./defi-cli spv_createhtlc 03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 15 957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220
+./defi-cli spv_createhtlc 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 15 957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220
 
 {
 "address": "2N79hz6UZ1rH2J3eMpQomRbkMw71ZtvTD1n",
@@ -102,7 +102,7 @@ Check BTC HTLC
 ```
 In order to claim BTC HTLC maker must create same BTC HTLC on his node
 ```
-./defi-cli spv_createhtlc  03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 15 957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220
+./defi-cli spv_createhtlc 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 15 957fc0fd643f605b2938e0631a61529fd70bd35b2162a21d978c41e5241a5220
         
 {
 "address": "2N79hz6UZ1rH2J3eMpQomRbkMw71ZtvTD1n",
@@ -175,7 +175,7 @@ Check open orders
 
 Make offer for 10 DFI with 0.001 BTC to order `6a57f2ef99431964bcaaec8c957c14cb161e3a44f9840dbb9c490b23a82e44ff` 
 ```
-./defi-cli icx_makeoffer '{"orderTx":"6a57f2ef99431964bcaaec8c957c14cb161e3a44f9840dbb9c490b23a82e44ff","amount":10,"ownerAddress":"7EwwohgHcKtzxR818A1D3aqh8sVnjvmguH","receivePubkey":"0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5","expiry":200}'
+./defi-cli icx_makeoffer '{"orderTx":"6a57f2ef99431964bcaaec8c957c14cb161e3a44f9840dbb9c490b23a82e44ff","amount":10,"ownerAddress":"7EwwohgHcKtzxR818A1D3aqh8sVnjvmguH","receivePubkey":"03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843","expiry":200}'
         
 0107a8d8868486d4aa2c2c1ba20d4bea0c5fc8521ea8cf65224e111ce8890ff6
 ```
@@ -188,7 +188,7 @@ Make offer for 10 DFI with 0.001 BTC to order `6a57f2ef99431964bcaaec8c957c14cb1
 ### Create BTC HTLC for offer (maker)
 Create BTC HTLC with hash from DFC HTLC, `0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5` is maker pubkey (owner of BTC), `03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843` is taker pubkey (claiming pubkey)
 ```
-./defi-cli spv_createhtlc 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 40
+./defi-cli spv_createhtlc 03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 40
         
 {        
 "address": "2NFB3d4bhs6ZruMCDzmZ3ucN9hoxRp4QckQ",
@@ -220,7 +220,7 @@ Submit data about the BTC HTLC to Defichain so that maker can see and verify the
 
 Recreate BTC HTLC on local node
 ```
-./defi-cli spv_createhtlc 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 40 f963d8e271fbfbf849fbb63736697de5112849f1edb6c09a87e865548cd84448
+./defi-cli spv_createhtlc 03d1c45cac0ff3d82d36dea71f96c0bf5db9de8a323f36f57f86fb118ec2cdc843 0348790cb93b203a8ea5ce07279cb209d807b535b2ca8b0988a6f7a6578e41f7a5 40 f963d8e271fbfbf849fbb63736697de5112849f1edb6c09a87e865548cd84448
         
 {
 "address": "2NFB3d4bhs6ZruMCDzmZ3ucN9hoxRp4QckQ",

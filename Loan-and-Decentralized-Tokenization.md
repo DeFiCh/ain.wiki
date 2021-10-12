@@ -44,7 +44,7 @@ e06e8bcaeec0e44bebc05fe59758036565d71d916fd6918d875a708c1c44ed39
 ## Send collaterals to address
 
 ```
-./defi-cli -regtest utxostoaccount '{"2NFWdyu2eHnTrSaJFP9gPBJabm8yg4z4JMF":"100@DFI"}'
+./defi-cli utxostoaccount '{"2NFWdyu2eHnTrSaJFP9gPBJabm8yg4z4JMF":"100@DFI"}'
 
 aeb57cf1da38545df287fb70d9c3d0ab28f7ea341635db8ceec91215e9240689
 ```

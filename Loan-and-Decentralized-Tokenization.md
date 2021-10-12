@@ -121,6 +121,17 @@ List all available tokens to take a loan from.
 }
 ```
 
+## Take a loan
+
+### Prerequisites
+- Enought collaterals in vault to respect [collateralization ratio](https://github.com/DeFiCh/pinkpaper/tree/main/loan#collateralization-ratio)
+- A valid loan token
+
+```
+defi-cli takeloan '{"vaultId":"c80733ea435de119d43c3c76bddfbd6963bed276daf224dcae5e8e1b31584527", "amounts":"10@TSLA"}'
+
+9cd43a076acfd22a9f0c5eaf0f2f53851606263cb0fdd9709d34a14462c59aad
+```
 
 ***
 

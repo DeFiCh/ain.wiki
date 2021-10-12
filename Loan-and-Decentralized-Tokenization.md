@@ -61,7 +61,65 @@ aeb57cf1da38545df287fb70d9c3d0ab28f7ea341635db8ceec91215e9240689
 116cbd9aaadf9094d438429b0717c9dead894981d8787f382cc24d1378c3ea1c
 ```
 
+## List loan tokens
 
+List all available tokens to take a loan from.
+
+```
+./defi-cli listloantokens 
+{
+  "b9dab34c836f034579528be659b28561fbf1bc824c4890d957daa84c044c8975": {
+    "token": {
+      "2": {
+        "symbol": "TSLA",
+        "symbolKey": "TSLA",
+        "name": "TSLA token",
+        "decimal": 8,
+        "limit": 0,
+        "mintable": true,
+        "tradeable": true,
+        "isDAT": true,
+        "isLPS": false,
+        "finalized": false,
+        "isLoanToken": true,
+        "minted": 1.00000000,
+        "creationTx": "b9dab34c836f034579528be659b28561fbf1bc824c4890d957daa84c044c8975",
+        "creationHeight": 2492,
+        "destructionTx": "0000000000000000000000000000000000000000000000000000000000000000",
+        "destructionHeight": -1,
+        "collateralAddress": "bcrt1qyrfrpadwgw7p5eh3e9h3jmu4kwlz4prx73cqny"
+      }
+    },
+    "fixedIntervalPriceId": "TSLA/USD",
+    "interest": 1.00000000
+  },
+  "6829a0298ecb6da3bbe9336cab16082b5f59e7d5a54b972152d7b83d5bf2d1ed": {
+    "token": {
+      "3": {
+        "symbol": "GOOGL",
+        "symbolKey": "GOOGL",
+        "name": "GOOGL token",
+        "decimal": 8,
+        "limit": 0,
+        "mintable": true,
+        "tradeable": true,
+        "isDAT": true,
+        "isLPS": false,
+        "finalized": false,
+        "isLoanToken": true,
+        "minted": 0.00000000,
+        "creationTx": "6829a0298ecb6da3bbe9336cab16082b5f59e7d5a54b972152d7b83d5bf2d1ed",
+        "creationHeight": 2492,
+        "destructionTx": "0000000000000000000000000000000000000000000000000000000000000000",
+        "destructionHeight": -1,
+        "collateralAddress": "bcrt1qyrfrpadwgw7p5eh3e9h3jmu4kwlz4prx73cqny"
+      }
+    },
+    "fixedIntervalPriceId": "GOOGL/USD",
+    "interest": 1.00000000
+  }
+}
+```
 
 
 ***

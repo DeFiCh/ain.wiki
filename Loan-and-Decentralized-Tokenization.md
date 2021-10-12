@@ -128,9 +128,53 @@ List all available tokens to take a loan from.
 - A valid loan token
 
 ```
-defi-cli takeloan '{"vaultId":"c80733ea435de119d43c3c76bddfbd6963bed276daf224dcae5e8e1b31584527", "amounts":"10@TSLA"}'
+./defi-cli takeloan '{"vaultId":"c80733ea435de119d43c3c76bddfbd6963bed276daf224dcae5e8e1b31584527", "amounts":"10@TSLA"}'
 
 9cd43a076acfd22a9f0c5eaf0f2f53851606263cb0fdd9709d34a14462c59aad
+```
+
+
+
+*** 
+# Loan utility functions
+
+## Get general loan informations
+
+```
+./src/defi-cli getloaninfo
+```
+
+## List collateral tokens
+
+```
+./src/defi-cli listcollateraltokens     
+```
+
+## List loan tokens
+
+```
+./src/defi-cli listloantokens
+```
+
+## List all available loan schemes
+
+```
+./src/defi-cli listloanschemes
+```
+
+## Get loan scheme
+
+Get loan scheme information for loan scheme `LOAN1305`
+```
+./src/defi-cli getloanscheme LOAN1305
+```
+
+## Get interest info 
+
+Returns the global and per block interest for loan scheme `LOAN1350`.
+
+```
+./src/defi-cli -regtest getinterest LOAN1305
 ```
 
 ***

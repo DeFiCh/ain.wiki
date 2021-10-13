@@ -65,7 +65,7 @@ List all available tokens to take a loan from.
 
 
 ```
-./src/defi-cli -regtest loanpayback '{"vaultId":"<vaultId>", "from":"<DFI Address>","amounts":"<amount(`value@token`)>"}'
+./src/defi-cli loanpayback '{"vaultId":"<vaultId>", "from":"<DFI Address>","amounts":"<amount(`value@token`)>"}'
 ```
 
 
@@ -118,7 +118,7 @@ List all available tokens to take a loan from.
 
 
 ```
-./src/defi-cli -regtest getinterest <loanSchemeId>
+./src/defi-cli getinterest <loanSchemeId>
 ```
 
 ***

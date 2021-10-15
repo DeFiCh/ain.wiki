@@ -11,11 +11,11 @@ This tutorial will teach you how to create a vault, take and payback a loan, and
 
 ### Prerequisites
 
-- Any DFI address
-- 2 DFI for vault creation
+- `ownerAddress`: Any DFI address with 2 DFI utxo 
+(1 DFI fee for vault creation, 1 converted to collateral transparently, which is reclaimed on `closevault`). 
 
 ```
-./defi-cli createvault <vaultId> <loanSchemeId>
+./defi-cli createvault <ownerAddress> <vaultId> <loanSchemeId>
 ```
 
 ## List collaterals

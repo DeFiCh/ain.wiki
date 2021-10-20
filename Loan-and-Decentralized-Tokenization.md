@@ -166,11 +166,198 @@ Use `listvaults` to get all vaults owned by an address
 
 ### Prerequisite
 - An address with same loan token as the auction to bid on.
+- For the first bid, enough loan token to pay the 5% penalty.
+- For subsequent bid, enough loan token to bid 1% more than previous bid.
 
 Choose an available auction from listauctions and select a batch to bid on.
 
-
 ```
 ./defi-cli <vaultId> <batchIndex> <address> <amount(`value@token`)>
+```
+
+## Example
+
+```
+./src/defi-cli listauctions
+[
+  {
+    "vaultId": "0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad",
+    "liquidationHeight": 688140,
+    "batchCount": 6,
+    "liquidationPenalty": 5.00000000,
+    "batches": [
+      {
+        "index": 0,
+        "collaterals": [
+          "2499.99985521@DFI"
+        ],
+        "loan": "7.73944830@TSLA"
+      },
+      {
+        "index": 1,
+        "collaterals": [
+          "2499.99985521@DFI"
+        ],
+        "loan": "7.73944830@TSLA"
+      },
+      {
+        "index": 2,
+        "collaterals": [
+          "2499.99985521@DFI"
+        ],
+        "loan": "7.73944830@TSLA"
+      },
+      {
+        "index": 3,
+        "collaterals": [
+          "2499.99985521@DFI"
+        ],
+        "loan": "7.73944830@TSLA"
+      },
+      {
+        "index": 4,
+        "collaterals": [
+          "2499.99985521@DFI"
+        ],
+        "loan": "7.73944830@TSLA"
+      },
+      {
+        "index": 5,
+        "collaterals": [
+          "2359.00072395@DFI"
+        ],
+        "loan": "7.30294608@TSLA"
+      }
+    ]
+  }
+]
+```
+
+Select the vault on which you want to bid on. In that case, `0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad`. 
+You can now call getvault <vaultId> to limit information about the vault you are bidding on.
+```
+./src/defi-cli getvault 0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad
+{
+  "vaultId": "0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad",
+  "loanSchemeId": "C150",
+  "ownerAddress": "tmMQoUP9tvyFXQyV24jzzBB9yxdWjUkoqP",
+  "isUnderLiquidation": true,
+  "invalidPrice": false,
+  "batches": [
+    {
+      "index": 0,
+      "collaterals": [
+        "2499.99985521@DFI"
+      ],
+      "loan": "7.73944830@TSLA"
+    },
+    {
+      "index": 1,
+      "collaterals": [
+        "2499.99985521@DFI"
+      ],
+      "loan": "7.73944830@TSLA"
+    },
+    {
+      "index": 2,
+      "collaterals": [
+        "2499.99985521@DFI"
+      ],
+      "loan": "7.73944830@TSLA"
+    },
+    {
+      "index": 3,
+      "collaterals": [
+        "2499.99985521@DFI"
+      ],
+      "loan": "7.73944830@TSLA"
+    },
+    {
+      "index": 4,
+      "collaterals": [
+        "2499.99985521@DFI"
+      ],
+      "loan": "7.73944830@TSLA"
+    },
+    {
+      "index": 5,
+      "collaterals": [
+        "2359.00072395@DFI"
+      ],
+      "loan": "7.30294608@TSLA"
+    }
+  ]
+}
+```
+
+Choose the first batch to bid on.
+Loan value is 7.73944830@TSLA so first bid should be at least 8.12642071@TSLA(7.73944830 * 1.05) to pay for the 5% penalty.
+```
+./src/defi-cli auctionbid 0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad 0 tmMQoUP9tvyFXQyV24jzzBB9yxdWjUkoqP "8.12642071@TSLA"
+```
+
+You can now call getvault again to check your bid.
+
+```
+./src/defi-cli getvault 0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad
+{
+  "vaultId": "0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad",
+  "loanSchemeId": "C150",
+  "ownerAddress": "tmMQoUP9tvyFXQyV24jzzBB9yxdWjUkoqP",
+  "isUnderLiquidation": true,
+  "invalidPrice": false,
+  "batches": [
+    {
+      "index": 0,
+      "collaterals": [
+        "2499.99985521@DFI"
+      ],
+      "loan": "7.73944830@TSLA",
+      "highestBid": "8.12642071@TSLA"
+    },
+    {
+      "index": 1,
+      "collaterals": [
+        "2499.99985521@DFI"
+      ],
+      "loan": "7.73944830@TSLA"
+    },
+    {
+      "index": 2,
+      "collaterals": [
+        "2499.99985521@DFI"
+      ],
+      "loan": "7.73944830@TSLA"
+    },
+    {
+      "index": 3,
+      "collaterals": [
+        "2499.99985521@DFI"
+      ],
+      "loan": "7.73944830@TSLA"
+    },
+    {
+      "index": 4,
+      "collaterals": [
+        "2499.99985521@DFI"
+      ],
+      "loan": "7.73944830@TSLA"
+    },
+    {
+      "index": 5,
+      "collaterals": [
+        "2359.00072395@DFI"
+      ],
+      "loan": "7.30294608@TSLA"
+    }
+  ]
+}
+```
+
+On subsequent bid, you have to bid at least 1% more than the previous bid. 
+In that case, 8.20768491@TSLA (8.12642071 * 1.01)
+
+```
+./src/defi-cli auctionbid 0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad 0 tmMQoUP9tvyFXQyV24jzzBB9yxdWjUkoqP "8.20768491@TSLA"
 ```
 

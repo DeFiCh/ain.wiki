@@ -69,7 +69,6 @@ List all available tokens to take a loan from.
 ```
 
 
-
 ## Withdraw collaterals from vault
 
 ## Prerequisite
@@ -154,3 +153,24 @@ Use `listvaults` to get all vaults owned by an address
 ```
 ./defi-cli closevault <vaultId> <address>
 ```
+
+# Auctions
+
+## List available auctions
+
+```
+./defi-cli listauctions
+```
+
+## Bid on an auction
+
+### Prerequisite
+- An address with same loan token as the auction to bid on.
+
+Choose an available auction from listauctions and select a batch to bid on.
+
+
+```
+./defi-cli <vaultId> <batchIndex> <address> <amount(`value@token`)>
+```
+

@@ -1,5 +1,3 @@
-# Warning: Loans are in testing phase and is an experimental feature.
-
 Interacting with Defichain loans requires multiple steps. Please refer to the [pinkpaper](https://github.com/DeFiCh/pinkpaper/tree/main/loan) to understand the different concepts such as :
 * Collateral requirements
 * Liquidation

@@ -291,10 +291,10 @@ defi-cli getvault 0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2
 Choose the first batch to bid on.
 Loan value is 7.73944830@TSLA so first bid should be at least 8.12642071@TSLA(7.73944830 * 1.05) to pay for the 5% penalty.
 ```
-defi-cli auctionbid 0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad 0 tmMQoUP9tvyFXQyV24jzzBB9yxdWjUkoqP "8.12642071@TSLA"
+defi-cli placeauctionbid 0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad 0 tmMQoUP9tvyFXQyV24jzzBB9yxdWjUkoqP "8.12642071@TSLA"
 ```
 
-You can now call getvault again to check your bid. In order to check that your bid went through and not someone else's, you have to check that highestBid.owner corresponds to the address in your last auctionbid.
+You can now call getvault again to check your bid. In order to check that your bid went through and not someone else's, you have to check that highestBid.owner corresponds to the address in your last placeauctionbid.
 
 ```
 defi-cli getvault 0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad
@@ -359,7 +359,7 @@ On subsequent bid, you have to bid at least 1% more than the previous bid.
 In that case, 8.20768491@TSLA (8.12642071 * 1.01)
 
 ```
-defi-cli auctionbid 0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad 0 tmMQoUP9tvyFXQyV24jzzBB9yxdWjUkoqP "8.20768491@TSLA"
+defi-cli placeauctionbid 0e192e78919f947a6a45f5bad1c679402612d1e5e6541333874089d9d238b2ad 0 tmMQoUP9tvyFXQyV24jzzBB9yxdWjUkoqP "8.20768491@TSLA"
 ```
 
 Once the auction period is over, you can call listauctionhistory to check your won auctions.

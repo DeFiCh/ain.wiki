@@ -6,4 +6,6 @@ The proposal is quite simple and well defined:
 
 #### DfcTx marker + 8 bytes timestamp + tx type say `createmasternode` C + one byte version 0-255 followed by the data.
 
+> TODO: DfTxMarker + (DfTx Version) + (Expiry blockheight) + tx type say `createmasternode` C + one byte version + ...
+
 On blockchain side both markers will be supported, all tx type versions at same time, no deprecation. Timestamp stays to ensure when exactly tx is being constructed and it can live some time, on mempool or wherever, but it cannot be part of blockchain, somehow resend, if it's too old, covered by consensus.

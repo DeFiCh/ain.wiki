@@ -13,7 +13,7 @@ This tutorial will teach you how to create a vault, take and payback a loan, and
 - 1 DFI fee for vault creation, 1 converted to collateral transparently, which is reclaimed on `closevault`.
 
 ```
-defi-cli createvault <ownerAddress> <vaultId> <loanSchemeId>
+defi-cli createvault <ownerAddress> <loanSchemeId>
 ```
 
 ## List collaterals

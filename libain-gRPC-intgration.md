@@ -92,4 +92,9 @@ void GetBestBlockHash(BlockResult &result)
 }
 ```
 
-Now, if we run `./make.sh build`, we'll have the newly added function as part of `defid`.
+Now, if we run `./make.sh build`, we'll have the newly added function as part of `defid`, which we can test with the following command:
+```
+curl --data-binary '{"jsonrpc": "2.0", "id":"curltest", "method": "getbestblockhash", "params": [] }' \
+    -H 'content-type: application/json' http://localhost:50050
+{"jsonrpc":"2.0","result":"034ac8c88a1a9b846750768c1ad6f295bc4d0dc4b9b418aee5c0ebd609be8f90","id":"curltest"}
+```

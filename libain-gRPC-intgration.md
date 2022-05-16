@@ -98,3 +98,11 @@ curl --data-binary '{"jsonrpc": "2.0", "id":"curltest", "method": "getbestblockh
     -H 'content-type: application/json' http://localhost:50050
 {"jsonrpc":"2.0","result":"034ac8c88a1a9b846750768c1ad6f295bc4d0dc4b9b418aee5c0ebd609be8f90","id":"curltest"}
 ```
+
+### Customization
+
+As of now, the build script supports the following (more can be added as we go):
+
+- **Type attributes:** Type-specific attributes can be set using `TYPE_ATTRS` constant. Rules can be specified to rename types and skip setting attributes for specific types (in case you want to implement manually).
+- **Field attributes:** With `FIELD_ATTRS` constant, fields can be manipulated similar to types.
+- **Defaults:** Some of the RPC calls may take inputs which have defaults. This can be specified in protobuf through comments. The format will be: `[default: X]` where `X` must be the corresponding default value. Notations must be specified as appropriate. Taking string as an example, the default should be specified like so: `[default: "foobar"]`

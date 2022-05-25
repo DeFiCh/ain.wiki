@@ -99,6 +99,12 @@ curl --data-binary '{"jsonrpc": "2.0", "id":"curltest", "method": "getbestblockh
 {"jsonrpc":"2.0","result":"034ac8c88a1a9b846750768c1ad6f295bc4d0dc4b9b418aee5c0ebd609be8f90","id":"curltest"}
 ```
 
+If `libain-rs` branch is changed along the way, then you'll have to force depends to download and compile it again. You can do so by running:
+
+```
+rm -rf depends/built/x86_64-pc-linux-gnu/libain; ./make.sh build
+```
+
 ### Customization
 
 As of now, the build script supports the following (more can be added as we go):

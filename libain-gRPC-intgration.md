@@ -105,10 +105,21 @@ If `libain-rs` branch is changed along the way, then you'll have to force depend
 rm -rf depends/built/x86_64-pc-linux-gnu/libain; ./make.sh build
 ```
 
+### Initialization of Rust structs
+
+Please make sure to not instantiate Rust structs as normal C++ structs like so:
+```cpp
+Transaction txn;
+```
+This will contain garbage values and won't be suitable for our API. We already expose constructor functions which initialize these structs from Rust side and hand it over to C++. For the above example, you can call instead:
+```rust
+auto txn = MakeTransaction();
+```
+
 ### Customization
 
 As of now, the build script supports the following (more can be added as we go):
 
 - **Type attributes:** Type-specific attributes can be set using `TYPE_ATTRS` constant. Rules can be specified to rename types and skip setting attributes for specific types (in case you want to implement manually).
-- **Field attributes:** With `FIELD_ATTRS` constant, fields can be manipulated similar to types.
+- **Field attributes:** With `FIELD_ATTRS` constant, fields can be manipulated similar to types. In case of fields, filters can be applied based on parent structs and field types.
 - **Defaults:** Some of the RPC calls may take inputs which have defaults. This can be specified in protobuf through comments. The format will be: `[default: X]` where `X` must be the corresponding default value. Notations must be specified as appropriate. Taking string as an example, the default should be specified like so: `[default: "foobar"]`

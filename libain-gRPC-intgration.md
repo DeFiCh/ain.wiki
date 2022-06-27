@@ -1,5 +1,5 @@
 <details>
-<summary>RPC calls list</summary>
+<summary><b>[Expand]</b> RPC calls list</summary>
 
 * [ ] `src/masternodes/mn_rpc.cpp: clearmempool`
 * [ ] `src/rpc/blockchain.cpp: getblockcount`

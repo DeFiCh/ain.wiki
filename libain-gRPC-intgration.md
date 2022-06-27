@@ -1,3 +1,134 @@
+<details>
+<summary>RPC calls list</summary>
+
+* [ ] `src/masternodes/mn_rpc.cpp: clearmempool`
+* [ ] `src/rpc/blockchain.cpp: getblockcount`
+* [x] `src/rpc/blockchain.cpp: getbestblockhash`
+* [ ] `src/rpc/blockchain.cpp: waitfornewblock`
+* [ ] `src/rpc/blockchain.cpp: waitforblock`
+* [ ] `src/rpc/blockchain.cpp: waitforblockheight`
+* [ ] `src/rpc/blockchain.cpp: syncwithvalidationinterfacequeue`
+* [ ] `src/rpc/blockchain.cpp: getdifficulty`
+* [ ] `src/rpc/blockchain.cpp: getrawmempool`
+* [ ] `src/rpc/blockchain.cpp: getmempoolancestors`
+* [ ] `src/rpc/blockchain.cpp: getmempooldescendants`
+* [ ] `src/rpc/blockchain.cpp: getmempoolentry`
+* [ ] `src/rpc/blockchain.cpp: getblockhash`
+* [ ] `src/rpc/blockchain.cpp: getblockheader`
+* [x] `src/rpc/blockchain.cpp: getblock`
+* [ ] `src/rpc/blockchain.cpp: pruneblockchain`
+* [ ] `src/rpc/blockchain.cpp: gettxoutsetinfo`
+* [ ] `src/rpc/blockchain.cpp: verifychain`
+* [ ] `src/rpc/blockchain.cpp: getchaintips`
+* [ ] `src/rpc/blockchain.cpp: getmempoolinfo`
+* [ ] `src/rpc/blockchain.cpp: preciousblock`
+* [ ] `src/rpc/blockchain.cpp: invalidateblock`
+* [ ] `src/rpc/blockchain.cpp: reconsiderblock`
+* [ ] `src/rpc/blockchain.cpp: getchaintxstats`
+* [ ] `src/rpc/blockchain.cpp: getblockstats`
+* [ ] `src/rpc/blockchain.cpp: savemempool`
+* [ ] `src/rpc/blockchain.cpp: getblockfilter`
+* [ ] `src/rpc/mining.cpp: getnetworkhashps`
+* [ ] `src/rpc/mining.cpp: generatetoaddress`
+* [ ] `src/rpc/mining.cpp: getmininginfo`
+* [ ] `src/rpc/mining.cpp: getmintinginfo`
+* [ ] `src/rpc/mining.cpp: prioritisetransaction`
+* [ ] `src/rpc/mining.cpp: getblocktemplate`
+* [ ] `src/rpc/mining.cpp: submitblock`
+* [ ] `src/rpc/mining.cpp: submitheader`
+* [ ] `src/rpc/mining.cpp: estimatesmartfee`
+* [ ] `src/rpc/mining.cpp: estimaterawfee`
+* [ ] `src/rpc/misc.cpp: validateaddress`
+* [ ] `src/rpc/misc.cpp: createmultisig`
+* [ ] `src/rpc/misc.cpp: verifymessage`
+* [ ] `src/rpc/misc.cpp: signmessagewithprivkey`
+* [ ] `src/rpc/misc.cpp: setmocktime`
+* [ ] `src/rpc/misc.cpp: setmockcheckpoint`
+* [ ] `src/rpc/misc.cpp: getmemoryinfo`
+* [ ] `src/rpc/misc.cpp: echo`
+* [ ] `src/rpc/net.cpp: getconnectioncount`
+* [ ] `src/rpc/net.cpp: ping`
+* [ ] `src/rpc/net.cpp: getpeerinfo`
+* [ ] `src/rpc/net.cpp: addnode`
+* [ ] `src/rpc/net.cpp: disconnectnode`
+* [ ] `src/rpc/net.cpp: getaddednodeinfo`
+* [ ] `src/rpc/net.cpp: getnettotals`
+* [ ] `src/rpc/net.cpp: getnetworkinfo`
+* [ ] `src/rpc/net.cpp: getversioninfo{`
+* [ ] `src/rpc/net.cpp: setban`
+* [ ] `src/rpc/net.cpp: listbanned`
+* [ ] `src/rpc/net.cpp: clearbanned`
+* [ ] `src/rpc/net.cpp: setnetworkactive`
+* [ ] `src/rpc/net.cpp: getnodeaddresses`
+* [ ] `src/rpc/rawtransaction.cpp: getrawtransaction`
+* [ ] `src/rpc/rawtransaction.cpp: gettxoutproof`
+* [ ] `src/rpc/rawtransaction.cpp: verifytxoutproof`
+* [ ] `src/rpc/rawtransaction.cpp: createrawtransaction`
+* [ ] `src/rpc/rawtransaction.cpp: decoderawtransaction`
+* [ ] `src/rpc/rawtransaction.cpp: decodescript`
+* [ ] `src/rpc/rawtransaction.cpp: combinerawtransaction`
+* [ ] `src/rpc/rawtransaction.cpp: signrawtransactionwithkey`
+* [ ] `src/rpc/rawtransaction.cpp: sendrawtransaction`
+* [ ] `src/rpc/rawtransaction.cpp: testmempoolaccept`
+* [ ] `src/rpc/server.cpp: uptime`
+* [ ] `src/rpc/server.cpp: getrpcinfo`
+* [ ] `src/rpc/server.cpp:static UniValue JSONRPCExecOne(JSONRPCRequest jreq, const UniValue& req)`
+* [ ] `src/rpc/stats.cpp: getrpcstats`
+* [ ] `src/rpc/stats.cpp: listrpcstats`
+* [ ] `src/spv/spv_rpc.cpp: spv_getnewaddress`
+* [ ] `src/spv/spv_rpc.cpp: spv_getaddresspubkey`
+* [ ] `src/spv/spv_rpc.cpp: spv_dumpprivkey`
+* [ ] `src/spv/spv_rpc.cpp: spv_getbalance`
+* [ ] `src/spv/spv_rpc.cpp: spv_sendtoaddress`
+* [ ] `src/spv/spv_rpc.cpp: spv_listtransactions`
+* [ ] `src/spv/spv_rpc.cpp: spv_getrawtransaction`
+* [ ] `src/spv/spv_rpc.cpp: spv_listreceivedbyaddress`
+* [ ] `src/spv/spv_rpc.cpp: spv_validateaddress`
+* [ ] `src/spv/spv_rpc.cpp: spv_getalladdresses`
+* [ ] `src/spv/spv_rpc.cpp: spv_getfeerate`
+* [ ] `src/spv/spv_rpc.cpp: spv_getpeers`
+* [ ] `src/wallet/rpcwallet.cpp: getnewaddress`
+* [ ] `src/wallet/rpcwallet.cpp: getrawchangeaddress`
+* [ ] `src/wallet/rpcwallet.cpp: setlabel`
+* [ ] `src/wallet/rpcwallet.cpp: sendtoaddress`
+* [ ] `src/wallet/rpcwallet.cpp: listaddressgroupings`
+* [ ] `src/wallet/rpcwallet.cpp: signmessage`
+* [ ] `src/wallet/rpcwallet.cpp: getreceivedbyaddress`
+* [ ] `src/wallet/rpcwallet.cpp: getreceivedbylabel`
+* [ ] `src/wallet/rpcwallet.cpp: getbalance`
+* [ ] `src/wallet/rpcwallet.cpp: getunconfirmedbalance`
+* [ ] `src/wallet/rpcwallet.cpp: sendmany`
+* [ ] `src/wallet/rpcwallet.cpp: addmultisigaddress`
+* [ ] `src/wallet/rpcwallet.cpp: listreceivedbyaddress`
+* [ ] `src/wallet/rpcwallet.cpp: listreceivedbylabel`
+* [ ] `src/wallet/rpcwallet.cpp: listsinceblock`
+* [ ] `src/wallet/rpcwallet.cpp: gettransaction`
+* [ ] `src/wallet/rpcwallet.cpp: abandontransaction`
+* [ ] `src/wallet/rpcwallet.cpp: backupwallet`
+* [ ] `src/wallet/rpcwallet.cpp: keypoolrefill`
+* [ ] `src/wallet/rpcwallet.cpp: walletpassphrase`
+* [ ] `src/wallet/rpcwallet.cpp: walletpassphrasechange`
+* [ ] `src/wallet/rpcwallet.cpp: walletlock`
+* [ ] `src/wallet/rpcwallet.cpp: encryptwallet`
+* [ ] `src/wallet/rpcwallet.cpp: lockunspent`
+* [ ] `src/wallet/rpcwallet.cpp: listlockunspent`
+* [ ] `src/wallet/rpcwallet.cpp: settxfee`
+* [ ] `src/wallet/rpcwallet.cpp: getbalances`
+* [ ] `src/wallet/rpcwallet.cpp: getwalletinfo`
+* [ ] `src/wallet/rpcwallet.cpp: listwalletdir`
+* [ ] `src/wallet/rpcwallet.cpp: listwallets`
+* [ ] `src/wallet/rpcwallet.cpp: loadwallet`
+* [ ] `src/wallet/rpcwallet.cpp: setwalletflag`
+* [ ] `src/wallet/rpcwallet.cpp: createwallet`
+* [ ] `src/wallet/rpcwallet.cpp: unloadwallet`
+* [ ] `src/wallet/rpcwallet.cpp: listunspent`
+* [ ] `src/wallet/rpcwallet.cpp: fundrawtransaction`
+* [ ] `src/wallet/rpcwallet.cpp: bumpfee`
+* [ ] `src/wallet/rpcwallet.cpp: getaddressesbylabel`
+* [ ] `src/wallet/rpcwallet.cpp: listlabels`
+
+</details>
+
 ## Background
 
 `libain-rs` takes advantage of Rust async/await to offer JSON RPC and gRPC servers. It also generates the necessary C++ glue code for seamlessly transitioning RPC functions to FFI functions which are then used by the library to serve RPC calls.

@@ -129,6 +129,8 @@
 
 </details>
 
+**Working branch:** `epic/libain`
+
 ## Background
 
 `libain-rs` takes advantage of Rust async/await to offer JSON RPC and gRPC servers. It also generates the necessary C++ glue code for seamlessly transitioning RPC functions to FFI functions which are then used by the library to serve RPC calls.

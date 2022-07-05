@@ -28,15 +28,15 @@
 * [ ] `src/rpc/blockchain.cpp: getblockstats`
 * [ ] `src/rpc/blockchain.cpp: savemempool`
 * [ ] `src/rpc/blockchain.cpp: getblockfilter`
-* [ ] `src/rpc/mining.cpp: getnetworkhashps`
+* [x] `src/rpc/mining.cpp: getnetworkhashps`
 * [ ] `src/rpc/mining.cpp: generatetoaddress`
-* [ ] `src/rpc/mining.cpp: getmininginfo`
+* [x] `src/rpc/mining.cpp: getmininginfo`
 * [ ] `src/rpc/mining.cpp: getmintinginfo`
 * [ ] `src/rpc/mining.cpp: prioritisetransaction`
 * [ ] `src/rpc/mining.cpp: getblocktemplate`
 * [ ] `src/rpc/mining.cpp: submitblock`
 * [ ] `src/rpc/mining.cpp: submitheader`
-* [ ] `src/rpc/mining.cpp: estimatesmartfee`
+* [x] `src/rpc/mining.cpp: estimatesmartfee`
 * [ ] `src/rpc/mining.cpp: estimaterawfee`
 * [ ] `src/rpc/misc.cpp: validateaddress`
 * [ ] `src/rpc/misc.cpp: createmultisig`

@@ -13,6 +13,8 @@ Overall flow:
 
 There are two ways to invoke DMC - one is through RPC and the other involves FFI. While RPC makes it possible to keep meta and native chain separate, it's not suitable for production as it'd mean that users have to run both the executables and RPC is prone to failure as it relies on host network. RPC is also less secure because we have to expose control RPCs at host network. Going the FFI route makes things easier and secure - it packages DMC inside defid and functions are invoked from within memory which makes it more reliable. That said, we still need RPC for e2e testing, so we need `libain` for generating RPC client code and we should also compile `libmetachain` as a static library which can then be linked to defid through depends system (two linked libraries).
 
+At runtime, defichain instantiates metachain (using `-meta <args>` or `-meta_rpc <url>`) and once its network boots up, defid goes about its normal workflow. If either of the daemons fail, the program will exit.
+
 ### Protobuf
 
 We start with defining the relevant RPCs in `libain-rs` protobuf, at least those which need to be invoked from defichain. We use protobuf to adhere RPCs and FFI functions to follow a spec. Taking `MintBlock` as an example:
@@ -45,7 +47,7 @@ service Metachain {
 
 This would generate the necessary JSON RPC FFI functions which can then be called from defid (through FFI), which will send an RPC request through the async runtime in Rust.
 
-Similarly, we define structures and functions in metachain which are exposed through FFI using `#[cxx::bridge]` macro like so:
+Similarly, we define structures and functions in metachain which are exposed through FFI using `#[cxx::bridge]` macro:
 
 ```rust
 #[cxx::bridge]
@@ -84,3 +86,11 @@ if (is_ffi) {
     }
 }
 ```
+
+### Static lifetimes
+
+In order to access the RPC URL/client inside defid and WASM client inside DMC, we rely on static variables (`lazy_static!` in Rust). They get initialized as soon as the executable starts (before starting either network), so we can expect them to hold a value anywhere in the middle of the control flow.
+
+## Moving funds across bridge
+
+In order to send funds to metachain, a custom tx is created (`DepositToMetachain`) where the `to` address is ignored by defichain and the funds are instead sent to a locked address. DMC reacts to this and mints DFI tokens. Similarly, a `WithdrawFromMetachain` custom tx is used for getting funds back from lock address after DMC burns the tokens.

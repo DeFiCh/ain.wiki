@@ -68,7 +68,7 @@ mod ffi {
 }
 ```
 
-We also emit the necessary C++ header/source files at build time, which must be included in order for us to call the above functions.
+We also emit the necessary C++ header/source files at build time, which must be included in order for us to call the above functions. The header/source files are automatically included using `./make.sh patch-codegen`
 
 ```cpp
 if (is_ffi) {

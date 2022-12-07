@@ -4,7 +4,7 @@ Summary: https://github.com/DeFiCh/pinkpaper/tree/main/governance
 
 ## Technical Summary: 
 
-### Execution examples
+### Governance parameter examples
 
 ```
 defi-cli setgov '{ "ATTRIBUTES": { "v0/params/feature/gov": "true" }}'
@@ -31,9 +31,14 @@ Accepted: true/false
 
 #### v0/gov/proposals
 
-- Period
-  - Attribute: `v0/gov/proposals/voting_period`
-  - Default: `130000` in blocks (~45 days)
+- `voting_period`
+  - Default: `130000` (~45 days)
   - Accepted: Any numeric value.
+  - Description: Voting period in blocks. Any proposal created after this is applied will have the new voting period. Previous proposals will have it's value unaffected, as it's attached to proposal on creation. 
 
-- 
+- `quorum`
+  - Default: `1%` or `0.01`
+  - Accepted: Value between 0-100 with % suffix, or a 0-1
+  - Description: The percent of MN participation required to achieve quorum for a votes to be considered valid. 
+
+- `fee_redistribution`

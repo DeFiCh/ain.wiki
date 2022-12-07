@@ -22,11 +22,12 @@ defi-cli setgov '{ "ATTRIBUTES": { "v0/gov/proposals/voc_required_votes": "66.67
 
 ### Global Feature flags
 
-Default: false
-Accepted: true/false
+- Default: false
+- Accepted: true/false
 
-- v0/params/feature/gov
-- v0/params/feature/gov-payout
+- Flags
+  - v0/params/feature/gov
+  - v0/params/feature/gov-payout
 
 
 #### v0/gov/proposals

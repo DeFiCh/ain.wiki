@@ -1,0 +1,15 @@
+### Enable Consortium
+
+```
+defi-cli setgov '{ "ATTRIBUTES": { "v0/params/feature/consortium": "true" }}'
+defi-cli setgov '{ "ATTRIBUTES": { "v0/consortium/<token_id>/mint_limit": "-1" }}'
+defi-cli setgov '{ "ATTRIBUTES": { "v0/consortium/<token_id>/mint_limit_daily": "-1" }}'
+
+```
+
+### Add Consortium Member
+
+```
+defi-cli setgov '{ "ATTRIBUTES": { "v0/consortium/<token_id>/members": {"01": {"name":"<member_name>", "ownerAddress":"<address>", "backingId":"<id>", "mintLimitDaily":10.00000000, "mintLimit":10.00000000 }}}'
+
+```

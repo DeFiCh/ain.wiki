@@ -32,3 +32,4 @@ defi-cli burntokens '{"amounts":"<amount@token>","from":"<consortium_address>"}'
 * Consortium and token owner present then token owner will mint.
 * Consortium for token can mint if not token owner.
 * Token owner can mint if neither Foundation or Consortium is present.
+* Token owner and Foundation in wallet then token owner will mint.

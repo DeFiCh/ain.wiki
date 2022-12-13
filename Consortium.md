@@ -24,3 +24,9 @@ defi-cli setgov '{ "ATTRIBUTES": { "v0/consortium/<token_id>/members": {"01": {"
 ```
 defi-cli burntokens '{"amounts":"<amount@token>","from":"<consortium_address>"}'
 ```
+
+### Auth Preference
+
+Consortium and Foundation in wallet then Foundation will mint.
+Consortium and token owner present then token owner will mint.
+Consortium for token can mint if not token owner.

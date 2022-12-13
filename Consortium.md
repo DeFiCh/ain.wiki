@@ -28,8 +28,8 @@ defi-cli burntokens '{"amounts":"<amount@token>","from":"<consortium_address>"}'
 ### Auth Preference
 
 * Consortium, Foundation and token owner in wallet then token owner will mint.
+* Foundation and token owner in wallet then token owner will mint.
 * Consortium and Foundation in wallet then Foundation will mint.
 * Consortium and token owner present then token owner will mint.
 * Consortium for token can mint if not token owner.
 * Token owner can mint if neither Foundation or Consortium is present.
-* Token owner and Foundation in wallet then token owner will mint.

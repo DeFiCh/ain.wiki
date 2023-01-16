@@ -1,6 +1,6 @@
 Devnet is now a mirror of testnet in that the genesis blocks is now the same as the testnet genesis block, this allows devnet to follow testnet where consensus allows. Other chainparams should typically be the same as testnet except for new consensus changes we are testing. This allows the team to copy testnet and run tests without impacting testnet, the testnet community or other services like Ocean. Starting devnet happens in two steps, first is to bootstrap devnet from testnet and second to restart the client with the devnet network flag.
 
-#### Boot strapping Devnet
+#### Bootstrapping Devnet
 
 Bootstrapping devnet only needs to happen on the first node set up for the network. If you are connecting to an existing devnet network you do not need to do this step and can move to the running devnet step below.
 

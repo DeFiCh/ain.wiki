@@ -1,17 +1,15 @@
-# On-chain Governance
-
 Summary: https://github.com/DeFiCh/pinkpaper/tree/main/governance
 
-## Usage Summary
+# Usage Summary
 
 - `defi-cli creategovcfp '{ title, amount, payoutAddress, context: <url>, [contextHash: <hash>], [cycles:1-100] }'`
 - `defi-cli creategovvoc '{ title, context: <url>, [contextHash: <hash>] }'`
 - `defi-cli votegov <proposalId> <masternodeId> <yes/no/neutral>`
 - `listgovproposals/getgovproposal/..`
 
-## Technical Summary
+# Technical Summary
 
-### Base defaults
+## Base defaults
 
 ```
 consensus.props.quorum = COIN / 100; // 1% of the masternodes must vote
@@ -28,7 +26,7 @@ consensus.props.voc.approvalThreshold = 66670000; // vote pass with over 66.67% 
 consensus.props.emergencyPeriod = 8640;
 ```
 
-### Setup
+## Setup
 
 ```
 defi-cli setgov '{ "ATTRIBUTES": { 
@@ -49,7 +47,7 @@ defi-cli setgov '{ "ATTRIBUTES": {
   }}'
 ```
 
-### Activation
+## Activation
 
 ```
 defi-cli setgov '{ "ATTRIBUTES": { 
@@ -60,26 +58,26 @@ defi-cli setgov '{ "ATTRIBUTES": {
   }}'
 ```
 
-### Details
+## Details
 
-#### Features
+### Features
 
 - `v0/params/feature/gov`: Global on-chain feature
 - `v0/params/feature/gov-unset`: unsetgov functionality that removes a gov var entirely
 - `v0/params/feature/gov-foundation`: Moves management of foundation addresses to on-chain governance based attributes
 - `v0/params/feature/gov-payout`: Enables automatic on-chain payouts
 
-#### `v0/gov/proposals` attributes
+### `v0/gov/proposals` attributes
 
 - `quorum`: Min. percent of quorum required. The number _must_ be `>` the provided value for votes to be eligible for passing. (Not `=`)
 - `voting_period`: Voting period of a regular cycle in no. of blocks. Note: This affects every proposal created after the change. The proposals added before will still continue with the old cycle. Multi-cycle proposals will also continue with the same period on it's creation (bug). This will be fixed later to update itself to newer voting period. All proposals will have to have stayed on chain for atleast the voting period in order to be eligible for the next voting finalization period (This is planned to be improved with it's own parameter in a later upgrade).  
 - `voc_emergency_period`: Same as above. But for special DFIPs only. This takes effect immediately for new incoming DFIPs.
 - `` 
 
-##### Fees
+#### Fees
 
-- `voc_fee`: 
-- `cfp_fee`: 
-- `voc_emergency_fee`: 
+- `voc_fee`: Vote of confidence fees in %. (Eg: `1%`)
+- `cfp_fee`: CFP request fees in % (Eg: `1%`). Has a minimum of 10 DFI. If total fee based on the proposal is below 10 DFI, 10 DFI is charged. 
+- `voc_emergency_fee`: Fee for special vote of confidence (DFIPs) in %.
 - `fee_redistribution`: Enables or disables fee redistribution to master nodes that had participated in voting. 
 - `fee_burn_pct`: Perfect of the proposal fee that is burnt when `fee_redistribution` is enabled. Otherwise, the 100% of the fee is burned immediately.  

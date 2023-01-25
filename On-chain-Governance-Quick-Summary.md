@@ -59,3 +59,27 @@ defi-cli setgov '{ "ATTRIBUTES": {
   "v0/params/feature/gov-payout": "true"
   }}'
 ```
+
+### Details
+
+#### Features
+
+- `v0/params/feature/gov`: Global on-chain feature
+- `v0/params/feature/gov-unset`: unsetgov functionality that removes a gov var entirely
+- `v0/params/feature/gov-foundation`: Moves management of foundation addresses to on-chain governance based attributes
+- `v0/params/feature/gov-payout`: Enables automatic on-chain payouts
+
+#### `v0/gov/proposals` attributes
+
+- `quorum`: Min. percent of quorum required. The number _must_ be `>` the provided value for votes to be eligible for passing. (Not `=`)
+- `voting_period`: Voting period of a regular cycle in no. of blocks. Note: This affects every proposal created after the change. The proposals added before will still continue with the old cycle. Multi-cycle proposals will also continue with the same period on it's creation (bug). This will be fixed later to update itself to newer voting period. All proposals will have to have stayed on chain for atleast the voting period in order to be eligible for the next voting finalization period (This is planned to be improved with it's own parameter in a later upgrade).  
+- `voc_emergency_period`: Same as above. But for special DFIPs only. This takes effect immediately for new incoming DFIPs.
+- `` 
+
+##### Fees
+
+- `voc_fee`: 
+- `cfp_fee`: 
+- `voc_emergency_fee`: 
+- `fee_redistribution`: Enables or disables fee redistribution to master nodes that had participated in voting. 
+- `fee_burn_pct`: Perfect of the proposal fee that is burnt when `fee_redistribution` is enabled. Otherwise, the 100% of the fee is burned immediately.  

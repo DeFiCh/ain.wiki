@@ -72,7 +72,7 @@ Scenario 1:
   600 no votes
   200 neutral
 
-  Outcome rejected, it passes rule 1 but fails rule 2 because it's less than 2/3.
+  Outcome: rejected, it passes rule 1 but fails rule 2 because it's less than 2/3.
 
 Scenario 2:
   

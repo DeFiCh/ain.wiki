@@ -57,7 +57,41 @@ defi-cli setgov '{ "ATTRIBUTES": {
   "v0/params/feature/gov-payout": "true"
   }}'
 ```
+## Scenario examples
 
+```
+DFIP rules:
+ 
+  10% quorum
+  2/3 to pass, 66.67%
+
+Scenario 1:
+  
+  1600 total voted
+  800 yes votes
+  600 no votes
+  200 neutral
+
+  Outcome rejected, it passes rule 1 but fails rule 2 because it's less than 2/3.
+
+Scenario 2:
+  
+  1000 total voted
+  700 yes votes
+  200 no votes
+  100 neutral
+  
+  Outcome: rejected, it passes rule 2 but fails rule 1.
+
+Scenario 3:
+  
+  1600 total voted
+  1100 yes votes
+  350 no votes
+  150 neutral
+   
+  Outcome: passes, it passes rule 1 and rule 2.
+```
 ## Details
 
 ### Features

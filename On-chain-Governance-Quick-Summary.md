@@ -110,7 +110,7 @@ Scenario 3:
 
 #### Fees
 
-- `voc_fee`: Vote of confidence fees in %. (Eg: `1%`)
+- `voc_fee`: Vote of confidence fees in fixed DFI. 
 - `cfp_fee`: CFP request fees in % (Eg: `1%`). Has a minimum of 10 DFI. If total fee based on the proposal is below 10 DFI, 10 DFI is charged. 
 - `voc_emergency_fee`: Fee for special vote of confidence (DFIPs) in %.
 - `fee_redistribution`: Enables or disables fee redistribution to master nodes that had participated in voting. 
